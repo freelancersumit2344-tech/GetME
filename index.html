@@ -456,6 +456,30 @@ body:after{content:"♡";top:13px;left:18px;color:var(--gm-cyan);text-shadow:0 0
  .trustbar{margin-top:20px!important}
 }
 
+
+/* Layout correction: keep all three landing panels in the same grid row */
+body{background:
+ linear-gradient(180deg,rgba(5,7,32,.10) 0%,rgba(5,8,34,.30) 220px,rgba(5,8,34,.88) 420px,rgba(5,8,34,.98) 100%),
+ linear-gradient(90deg,rgba(4,7,30,.28),rgba(4,7,30,.04) 50%,rgba(4,7,30,.28)),
+ url("getme-bg.jpg") center 4%/100% 390px no-repeat,
+ radial-gradient(ellipse at 50% 75%,#1a1050 0,transparent 58%),
+ linear-gradient(135deg,#070b2b,#10103d 55%,#07172f)!important}
+.layout{display:grid!important;grid-template-columns:minmax(255px,.94fr) minmax(370px,1.32fr) minmax(235px,.94fr)!important;gap:14px!important;align-items:stretch!important}
+.login{grid-column:1!important;grid-row:1!important}
+.landing-preview{grid-column:2/4!important;grid-row:1!important;display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(210px,.85fr)!important;align-items:stretch!important}
+.landing-discover{min-width:0!important}
+.landing-side{min-width:0!important}
+@media(max-width:1050px){
+ .layout{grid-template-columns:minmax(0,1fr)!important}
+ .login{grid-column:1!important;grid-row:2!important}
+ .landing-preview{grid-column:1!important;grid-row:1!important}
+}
+@media(max-width:700px){
+ .layout{grid-template-columns:minmax(0,1fr)!important}
+ .landing-preview{grid-template-columns:minmax(0,1fr)!important}
+ .landing-side{grid-template-columns:1fr 1fr!important}
+}
+
 </style>
 </head>
 <body><div class="wrap">
