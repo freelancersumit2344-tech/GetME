@@ -112,6 +112,46 @@ linear-gradient(135deg,#050d20 0%,#081b35 52%,#062638 100%);background-attachmen
  .login{align-self:start!important}
 }
 
+
+/* Visible abstract wave background agreed for GetME: layered navy, blue and cyan light */
+html,body{background:#061426!important}
+body{
+ position:relative!important;
+ isolation:isolate!important;
+ background:
+  radial-gradient(ellipse 58% 70% at 50% 112%,rgba(0,221,239,.24) 0%,rgba(0,145,195,.11) 34%,transparent 70%),
+  radial-gradient(ellipse 48% 62% at 4% 8%,rgba(42,91,190,.34) 0%,transparent 72%),
+  radial-gradient(ellipse 42% 58% at 96% 12%,rgba(0,177,196,.22) 0%,transparent 72%),
+  linear-gradient(128deg,#050b1d 0%,#071a35 46%,#082c40 100%)!important;
+ background-attachment:fixed!important
+}
+body:before{
+ content:""!important;
+ position:fixed!important;
+ z-index:-1!important;
+ pointer-events:none!important;
+ inset:0!important;
+ opacity:1!important;
+ background:
+  radial-gradient(ellipse 72% 34% at 50% 112%,transparent 58%,rgba(31,218,241,.20) 59%,transparent 60.2%),
+  radial-gradient(ellipse 88% 43% at 50% 116%,transparent 60%,rgba(31,218,241,.13) 60.7%,transparent 62%),
+  radial-gradient(ellipse 105% 53% at 50% 122%,transparent 62%,rgba(50,131,223,.13) 62.6%,transparent 64%),
+  linear-gradient(115deg,transparent 0%,rgba(8,92,146,.10) 48%,transparent 100%)!important
+}
+body:after{
+ content:""!important;
+ position:fixed!important;
+ z-index:-1!important;
+ pointer-events:none!important;
+ inset:0!important;
+ opacity:1!important;
+ background:
+  radial-gradient(circle at 16% 72%,rgba(0,213,238,.12),transparent 19%),
+  radial-gradient(circle at 86% 26%,rgba(0,195,219,.10),transparent 21%),
+  radial-gradient(ellipse at 50% 0%,rgba(50,89,170,.10),transparent 48%)!important
+}
+.wrap{position:relative!important;z-index:1!important}
+
 </style>
 </head>
 <body><div class="wrap">
