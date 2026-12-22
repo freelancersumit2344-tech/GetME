@@ -663,6 +663,38 @@ body.authenticated-home .home-subpage{color:#29243a}
 @media(max-width:900px){body.authenticated-home .home-profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){body.authenticated-home .wrap{width:calc(100% - 20px)!important}body.authenticated-home .toki-home-top{padding:14px}body.authenticated-home .toki-promo-row{grid-template-columns:1fr;gap:8px}body.authenticated-home .toki-promo{padding:10px 12px}body.authenticated-home .home-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}body.authenticated-home .toki-member .home-member-photo{height:clamp(190px,58vw,265px)}body.authenticated-home .toki-feed-head{align-items:start;flex-direction:column;gap:4px}body.authenticated-home .toki-feed-controls{align-items:start;flex-direction:column}body.authenticated-home .home-tabs{width:100%}body.authenticated-home .toki-home-greeting h1{font-size:1.55rem}}
 
+
+/* Expanded Toki home modules: location, SoulLink, live video, events and rewards */
+body.authenticated-home .toki-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:16px}
+body.authenticated-home .toki-search{margin-top:0}
+body.authenticated-home .toki-location-filter{border:1px solid #e6dff0;border-radius:13px;background:#fff;color:#6e4aa6;padding:0 15px;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}
+body.authenticated-home .toki-location-filter span{color:#a69ab7;font-weight:600;margin-left:5px}
+body.authenticated-home .toki-location-filter.selected{background:#f2eaff;border-color:#a987dc}
+body.authenticated-home .toki-discovery-banners{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+body.authenticated-home .toki-wide-banner{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:0;border-radius:15px;text-align:left;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(70,40,100,.12)}
+body.authenticated-home .toki-wide-banner.soullink{background:linear-gradient(110deg,#6b52c7,#b17be4)}
+body.authenticated-home .toki-wide-banner.video{background:linear-gradient(110deg,#d84f9b,#f18d9c)}
+body.authenticated-home .banner-symbol{width:43px;height:43px;display:grid;place-items:center;flex:0 0 43px;border-radius:13px;background:rgba(255,255,255,.19);font-size:1.5rem}
+body.authenticated-home .toki-wide-banner>span:nth-child(2){display:grid;gap:3px;min-width:0}
+body.authenticated-home .toki-wide-banner b{font-size:.95rem}
+body.authenticated-home .toki-wide-banner small{font-size:.72rem;opacity:.9}
+body.authenticated-home .toki-wide-banner>strong{margin-left:auto;white-space:nowrap;font-size:.75rem}
+body.authenticated-home .toki-event-banner{display:grid;justify-items:start;gap:5px;width:100%;margin-top:12px;padding:15px 17px;border:1px solid #f2c9d8;border-radius:15px;text-align:left;color:#5b3155;background:linear-gradient(105deg,#fff0f5,#fff7e9 65%,#f1eaff);cursor:pointer}
+body.authenticated-home .event-tag{font-size:.62rem;letter-spacing:.14em;font-weight:950;color:#c34d8a}
+body.authenticated-home .toki-event-banner>b{font-size:1.02rem}
+body.authenticated-home .toki-event-banner>small{color:#8e7789;font-size:.77rem}
+body.authenticated-home .toki-event-banner>strong{margin-top:4px;color:#8956c7;font-size:.78rem}
+body.authenticated-home .toki-quick-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+body.authenticated-home .toki-quick-tools button{display:grid;justify-items:start;gap:4px;padding:12px;border:1px solid #eee8f4;border-radius:14px;background:#fff;color:#3d354e;text-align:left;cursor:pointer}
+body.authenticated-home .quick-tool-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;font-size:1.15rem}
+body.authenticated-home .quick-tool-icon.reward{background:#fff1d9;color:#d98b27}
+body.authenticated-home .quick-tool-icon.vip{background:#f2eaff;color:#8a5bd8}
+body.authenticated-home .quick-tool-icon.rank{background:#fff0f3;color:#dc6594}
+body.authenticated-home .quick-tool-icon.visitors{background:#e8f5ff;color:#398ac7}
+body.authenticated-home .toki-quick-tools b{font-size:.82rem}
+body.authenticated-home .toki-quick-tools small{font-size:.68rem;color:#9990a5}
+@media(max-width:650px){body.authenticated-home .toki-search-row{grid-template-columns:1fr}body.authenticated-home .toki-location-filter{height:39px;text-align:left}body.authenticated-home .toki-discovery-banners{grid-template-columns:1fr}body.authenticated-home .toki-quick-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -721,11 +753,22 @@ body.authenticated-home .home-subpage{color:#29243a}
 <section class="home-dashboard hidden" id="discoverPanel">
  <section class="toki-home-top">
   <div class="toki-home-greeting"><div><span class="toki-kicker">GETME COMMUNITY</span><h1>Discover your people <span>♥</span></h1><p>Make friends, share moments and feel connected.</p></div><button class="toki-edit" id="editMyProfile" type="button">Edit profile</button></div>
-  <label class="toki-search"><span>⌕</span><input id="memberSearch" type="search" placeholder="Search people by name or username" autocomplete="off"><kbd>Search</kbd></label>
+  <div class="toki-search-row"><label class="toki-search"><span>⌕</span><input id="memberSearch" type="search" placeholder="Search people, username or city" autocomplete="off"><kbd>Search</kbd></label><button class="toki-location-filter" id="locationFilter" type="button">⌖ Location <span>All</span></button></div>
   <div class="toki-promo-row">
-   <button class="toki-promo purple" type="button" data-go="Moments"><span class="toki-promo-icon">✧</span><span><b>Moments</b><small>See what's happening</small></span><strong>›</strong></button>
-   <button class="toki-promo coral" type="button" data-go="Rooms"><span class="toki-promo-icon">◉</span><span><b>Live Rooms</b><small>Meet people together</small></span><strong>›</strong></button>
-   <button class="toki-promo gold" type="button" data-go="Messages"><span class="toki-promo-icon">✉</span><span><b>Messages</b><small>Continue chatting</small></span><strong>›</strong></button>
+   <button class="toki-promo purple" type="button" data-go="Moments"><span class="toki-promo-icon">✧</span><span><b>Moments</b><small>Hot topics &amp; daily stories</small></span><strong>›</strong></button>
+   <button class="toki-promo coral" type="button" data-go="Rooms"><span class="toki-promo-icon">◉</span><span><b>Video Rooms</b><small>Meet people together</small></span><strong>›</strong></button>
+   <button class="toki-promo gold" type="button" data-go="Messages"><span class="toki-promo-icon">✉</span><span><b>Messages</b><small>Chat with your connections</small></span><strong>›</strong></button>
+  </div>
+  <div class="toki-discovery-banners">
+   <button class="toki-wide-banner soullink" type="button" data-go="Rooms"><span class="banner-symbol">♡</span><span><b>SoulLink</b><small>Find your connection and meet someone new</small></span><strong>Explore ›</strong></button>
+   <button class="toki-wide-banner video" type="button" data-go="Rooms"><span class="banner-symbol">◉</span><span><b>Video Room</b><small>Join live community conversations</small></span><strong>Join ›</strong></button>
+  </div>
+  <button class="toki-event-banner" type="button" data-go="Rooms"><span class="event-tag">EVENT CENTRE</span><b>Something exciting is happening at GetME</b><small>Explore community rooms and upcoming activities</small><strong>Explore events　›</strong></button>
+  <div class="toki-quick-tools">
+   <button type="button" data-go="Me"><span class="quick-tool-icon reward">✦</span><b>Daily Rewards</b><small>Tasks &amp; rewards</small></button>
+   <button type="button" data-go="Me"><span class="quick-tool-icon vip">♛</span><b>VIP Club</b><small>Membership levels</small></button>
+   <button type="button" data-go="Me"><span class="quick-tool-icon rank">🏆</span><b>Rankings</b><small>Community levels</small></button>
+   <button type="button" data-go="Me"><span class="quick-tool-icon visitors">◉</span><b>Visitors</b><small>Profile activity</small></button>
   </div>
  </section>
  <div class="toki-feed-head"><div><span class="toki-kicker">MEET SOMEONE NEW</span><h2>People you may like</h2></div><span id="discoverStatus" class="status">Loading members…</span></div>
@@ -759,6 +802,8 @@ function escapeHtml(value){return String(value||'').replace(/[&<>"']/g,ch=>({'&'
 let memberFeed='Recommended';
 async function loadDiscover(){const status=document.getElementById('discoverStatus'),grid=document.getElementById('realProfileGrid');status.textContent='Loading members…';grid.innerHTML='';document.querySelectorAll('#discoverFilters button').forEach(b=>b.classList.toggle('active',b.dataset.gender===discoverGender));document.querySelectorAll('#memberTabs button').forEach(b=>b.classList.toggle('active',b.dataset.feed===memberFeed));document.getElementById('feedTitle').textContent=memberFeed==='New'?'New members':memberFeed==='Featured'?'Featured members':'Recommended for you';let query=supabase.from('profiles').select('id,display_name,username,location,bio,avatar_url,gender,is_online,last_seen_at,created_at').neq('id',currentUser.id).not('gender','is',null).order('created_at',{ascending:false}).limit(60);if(discoverGender!=='All')query=query.eq('gender',discoverGender);const {data,error}=await query;if(error){status.textContent='Unable to load members: '+error.message;return}const term=(document.getElementById('memberSearch')?.value||'').trim().toLowerCase();const visibleMembers=(data||[]).filter(p=>!term||[p.display_name,p.username,p.location].some(v=>String(v||'').toLowerCase().includes(term)));if(!visibleMembers.length){status.textContent=discoverGender==='All'?'No other member profiles are available yet. Invite people to join GetME!':'No '+(discoverGender==='Male'?'boys':'girls')+' have joined yet.';grid.innerHTML='<div class="member-empty">Be among the first to welcome new people to GetME. Share GetME with friends to grow the community.</div>';return}const {data:followRows,error:followError}=await supabase.from('user_follows').select('followed_id').eq('follower_id',currentUser.id);const followed=new Set((followRows||[]).map(x=>x.followed_id));let members=visibleMembers;if(memberFeed==='Featured'){members=visibleMembers.slice(0,8)}status.textContent=members.length+' member'+(members.length===1?'':'s')+' found';grid.innerHTML=members.map(p=>{const photo=p.avatar_url?'<img src="'+escapeHtml(p.avatar_url)+'" alt="'+escapeHtml(p.display_name||'Member')+'" loading="lazy">':'<div class="no-photo">♡</div>';const online=!!p.is_online&&!!p.last_seen_at&&(Date.now()-Date.parse(p.last_seen_at)<90000);const isFollowing=followed.has(p.id);return '<article class="home-member toki-member"><div class="home-member-photo">'+photo+'<div class="toki-photo-shade"></div><span class="toki-online '+(online?'is-online':'')+'">'+(online?'● Online':'○ Offline')+'</span><div class="toki-member-overlay"><strong>'+escapeHtml(p.display_name||p.username)+'</strong><small>'+escapeHtml(p.location||'Location not added')+'</small><div class="toki-member-actions"><button class="view-member" type="button" data-view="'+escapeHtml(p.id)+'">View profile</button><button class="connect-member '+(isFollowing?'is-following':'')+'" type="button" data-connect="'+escapeHtml(p.id)+'" aria-pressed="'+isFollowing+'">'+(isFollowing?'Following':'♡ Follow')+'</button></div></div></div></article>'}).join('')}
 let memberSearchTimer;document.getElementById('memberSearch')?.addEventListener('input',()=>{clearTimeout(memberSearchTimer);memberSearchTimer=setTimeout(()=>loadDiscover(),220)});
+document.querySelector('.toki-home-top')?.addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;const page=b.dataset.go;document.querySelector('#homeBottomNav button[data-page="'+page+'"]')?.click()});
+document.getElementById('locationFilter')?.addEventListener('click',()=>{const input=document.getElementById('memberSearch');input.focus();input.placeholder='Type a city, e.g. Gurugram or Delhi';document.getElementById('locationFilter').classList.toggle('selected');});
 document.querySelector('.toki-promo-row')?.addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;const page=b.dataset.go;document.querySelector('#homeBottomNav button[data-page="'+page+'"]')?.click()});
 document.getElementById('editMyProfile').addEventListener('click',()=>location.href='profile.html');
 document.getElementById('discoverFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-gender]');if(!b)return;discoverGender=b.dataset.gender;loadDiscover()});
