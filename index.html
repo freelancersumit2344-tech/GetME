@@ -152,6 +152,40 @@ body:after{
 }
 .wrap{position:relative!important;z-index:1!important}
 
+
+/* GetME Aurora Glow background — preserve all existing page layout and panels */
+html,body{background:#080b25!important}
+body{
+ background:
+  radial-gradient(ellipse 48% 62% at 13% 18%,rgba(101,75,222,.38) 0%,rgba(65,59,165,.16) 34%,transparent 72%),
+  radial-gradient(ellipse 55% 58% at 87% 12%,rgba(0,214,205,.30) 0%,rgba(0,127,165,.13) 38%,transparent 72%),
+  radial-gradient(ellipse 68% 48% at 50% 105%,rgba(31,91,210,.30) 0%,rgba(35,57,148,.10) 45%,transparent 76%),
+  radial-gradient(ellipse 34% 35% at 52% 42%,rgba(92,65,174,.15),transparent 76%),
+  linear-gradient(125deg,#080b24 0%,#10143b 42%,#062d42 100%)!important;
+ background-attachment:fixed!important;
+ background-size:cover!important;
+ position:relative!important;
+ isolation:isolate!important
+}
+body:before{
+ content:""!important;position:fixed!important;inset:-12%!important;z-index:-1!important;pointer-events:none!important;
+ background:
+  radial-gradient(ellipse 45% 12% at 22% 35%,rgba(111,89,255,.19),transparent 70%),
+  radial-gradient(ellipse 52% 13% at 75% 57%,rgba(0,231,209,.16),transparent 72%),
+  radial-gradient(ellipse 48% 10% at 42% 82%,rgba(65,131,255,.18),transparent 72%)!important;
+ filter:blur(34px)!important;transform:rotate(-12deg)!important;opacity:.95!important
+}
+body:after{
+ content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background:
+  radial-gradient(circle at 12% 22%,rgba(205,201,255,.55) 0 1px,transparent 2px),
+  radial-gradient(circle at 29% 74%,rgba(154,241,255,.45) 0 1px,transparent 2px),
+  radial-gradient(circle at 68% 18%,rgba(197,255,249,.45) 0 1px,transparent 2px),
+  radial-gradient(circle at 86% 68%,rgba(190,183,255,.42) 0 1px,transparent 2px),
+  radial-gradient(circle at 52% 91%,rgba(173,238,255,.35) 0 1px,transparent 2px)!important;
+ opacity:.55!important
+}
+.wrap{position:relative!important;z-index:1!important}
 </style>
 </head>
 <body><div class="wrap">
