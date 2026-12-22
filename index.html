@@ -765,7 +765,39 @@ async function renderMessagesPage(){
 }
 async function renderMePage(){const sub=document.getElementById('homeSubpage');sub.innerHTML='<div class="me-page toki-me"><div class="toki-profile-head"><div class="toki-profile-main"><div class="me-avatar" id="meAvatar">♡</div><div class="toki-profile-text"><h2 id="meName">Loading…</h2><p id="meUsername"></p><small id="meLocation"></small></div></div><button class="toki-edit" id="meEdit" type="button">View or edit profile ›</button></div><div class="toki-social-stats"><div><b id="meFollowing">—</b><span>Following</span></div><div><b id="meFriends">—</b><span>Friends</span></div><div><b id="meFollowers">—</b><span>Followers</span></div></div><section class="toki-recharge"><button class="toki-recharge-row" data-me-action="recharge"><span>🪙 Recharge</span><strong>0 <small>GetME Coins</small>　›</strong></button><div class="toki-rank-cards"><button data-me-action="vip"><span class="rank-icon">👑</span><b>VIP / SVIP</b><small>Membership privileges</small><em>Explore ›</em></button><button data-me-action="aristocracy"><span class="rank-icon">🏅</span><b>Aristocracy</b><small>Member levels</small><em>Explore ›</em></button></div></section><section class="toki-tools"><h3>General Tools</h3><div class="toki-tools-grid"><button data-me-action="diamonds"><span class="tool-icon blue">💎</span><b>Diamonds</b></button><button data-me-action="visitors"><span class="tool-icon violet">🌐</span><b>Visitors</b></button><button data-me-action="tasks"><span class="tool-icon green">✓</span><b>Tasks</b></button><button data-me-action="family"><span class="tool-icon purple">♧</span><b>Family</b></button></div></section><section class="toki-games"><div class="toki-section-title"><h3>Games</h3><span>Explore GetME games　⌄</span></div><div class="toki-games-grid"><button data-me-action="greedy-cat"><span class="game-icon cat">🐱</span><b>Greedy Cat</b></button><button data-me-action="slot-game"><span class="game-icon slot">🎰</span><b>Slot Game</b></button><button data-me-action="clash"> <span class="game-icon clash">⚔️</span><b>Clash of Thr</b></button><button data-me-action="rocket-crash"><span class="game-icon rocket">🚀</span><b>Rocket Crash</b></button></div></section><section class="toki-extra"><button data-me-action="settings"><span>⚙️　Settings & Privacy</span><b>›</b></button><button data-me-action="events"><span>🎉　Event Centre</span><b>›</b></button><button data-me-action="store"><span>🛍️　Store</span><b>›</b></button></section><p class="me-action-status" id="meActionStatus">Welcome to your GetME profile.</p><button class="me-logout" id="meLogout" type="button">Log out</button></div>';const {data,error}=await supabase.from('profiles').select('display_name,username,location,avatar_url').eq('id',currentUser.id).maybeSingle();if(error){document.getElementById('meName').textContent='Profile unavailable';}else{document.getElementById('meName').textContent=data?.display_name||'GetME member';document.getElementById('meUsername').textContent=data?.username?'@'+data.username:'';document.getElementById('meLocation').textContent=data?.location||'';if(data?.avatar_url)document.getElementById('meAvatar').innerHTML='<img src="'+escapeHtml(data.avatar_url)+'" alt="Your profile photo">';}document.getElementById('meEdit').onclick=()=>location.href='profile.html';document.getElementById('meLogout').onclick=async()=>{await supabase.auth.signOut();location.href='index.html'};const [following,followers]=await Promise.all([supabase.from('user_follows').select('followed_id').eq('follower_id',currentUser.id),supabase.from('user_follows').select('follower_id').eq('followed_id',currentUser.id)]);const followingIds=new Set((following.data||[]).map(x=>x.followed_id));const followerIds=new Set((followers.data||[]).map(x=>x.follower_id));document.getElementById('meFollowing').textContent=following.error?'—':String(followingIds.size);document.getElementById('meFollowers').textContent=followers.error?'—':String(followerIds.size);document.getElementById('meFriends').textContent=(following.error||followers.error)?'—':String([...followingIds].filter(id=>followerIds.has(id)).length);document.querySelectorAll('[data-me-action]').forEach(btn=>btn.onclick=()=>{const label=btn.querySelector('b')?.textContent||btn.querySelector('span')?.textContent||btn.textContent.trim();document.getElementById('meActionStatus').textContent=label+' is shown as a preview. This GetME feature is not active yet.'});}
 document.getElementById('backHome').onclick=()=>document.querySelector('#homeBottomNav [data-page="Home"]').click();
-document.getElementById('realProfileGrid').addEventListener('click',async e=>{const v=e.target.closest('[data-view]');if(v){location.href='member.html?id='+encodeURIComponent(v.dataset.view);return}const connect=e.target.closest('[data-connect]');if(connect){const targetId=connect.dataset.connect;if(connect.disabled)return;connect.disabled=true;const wasFollowing=connect.getAttribute('aria-pressed')==='true';const result=wasFollowing?await supabase.from('user_follows').delete().eq('follower_id',currentUser.id).eq('followed_id',targetId):await supabase.from('user_follows').insert({follower_id:currentUser.id,followed_id:targetId});connect.disabled=false;if(result.error){alert('Could not update follow: '+result.error.message);return}connect.setAttribute('aria-pressed',String(!wasFollowing));connect.classList.toggle('is-following',!wasFollowing);connect.textContent=wasFollowing?'♡ Follow':'Following';}}});
+document.getElementById('realProfileGrid').addEventListener('click', async (event) => {
+  const viewButton = event.target.closest('[data-view]');
+  if (viewButton) {
+    location.href = 'member.html?id=' + encodeURIComponent(viewButton.dataset.view);
+    return;
+  }
+  const followButton = event.target.closest('[data-connect]');
+  if (!followButton || followButton.disabled) return;
+  const targetId = followButton.dataset.connect;
+  const wasFollowing = followButton.getAttribute('aria-pressed') === 'true';
+  followButton.disabled = true;
+  try {
+    let result;
+    if (wasFollowing) {
+      result = await supabase.from('user_follows').delete()
+        .eq('follower_id', currentUser.id)
+        .eq('followed_id', targetId);
+    } else {
+      result = await supabase.from('user_follows').insert({
+        follower_id: currentUser.id,
+        followed_id: targetId
+      });
+    }
+    if (result.error) throw result.error;
+    followButton.setAttribute('aria-pressed', String(!wasFollowing));
+    followButton.classList.toggle('is-following', !wasFollowing);
+    followButton.textContent = wasFollowing ? '♡ Follow' : 'Following';
+  } catch (error) {
+    alert('Could not update follow: ' + (error.message || 'Please try again.'));
+  } finally {
+    followButton.disabled = false;
+  }
+});
 document.getElementById('editMyProfile').onclick=()=>{location.href='profile.html'};
 document.getElementById('continueDiscover').onclick=()=>openHome();
 
