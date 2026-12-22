@@ -277,6 +277,29 @@ body:after{opacity:.25!important;background:
  radial-gradient(ellipse at 50% 115%,transparent 0 36%,rgba(26,211,235,.10) 36.2%,transparent 36.8%),
  radial-gradient(ellipse at 50% 115%,transparent 0 47%,rgba(26,211,235,.07) 47.2%,transparent 47.8%)!important}
 
+
+/* Use the full desktop canvas: remove the narrow left-aligned content column */
+@media (min-width:1000px){
+ html,body{width:100%!important}
+ .wrap{
+  width:100vw!important;
+  max-width:none!important;
+  margin:0!important;
+  padding-left:clamp(16px,1.8vw,30px)!important;
+  padding-right:clamp(16px,1.8vw,30px)!important;
+  box-sizing:border-box!important
+ }
+ .topbar{width:100%!important}
+ .layout{
+  width:100%!important;
+  grid-template-columns:minmax(270px,.92fr) minmax(380px,1.32fr) minmax(270px,.92fr)!important;
+  gap:14px!important;
+  margin:0!important
+ }
+ .login,.discover-panel,.side-panels{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ .side-panels{grid-column:auto!important}
+}
+
 </style>
 </head>
 <body><div class="wrap">
