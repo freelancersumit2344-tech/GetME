@@ -480,6 +480,42 @@ body{background:
  .landing-side{grid-template-columns:1fr 1fr!important}
 }
 
+
+/* Final responsive fix + photo treatments */
+*{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.wrap{width:min(100%,1600px)!important;max-width:1600px!important;margin-inline:auto!important;padding-inline:clamp(12px,2vw,30px)!important}
+body{background:
+ linear-gradient(180deg,rgba(5,7,32,.18) 0%,rgba(5,8,34,.42) 230px,rgba(5,8,34,.92) 430px,rgba(5,8,34,.99) 100%),
+ url("getme-bg.jpg") center top/100% 390px no-repeat,
+ radial-gradient(ellipse at 50% 75%,#1a1050 0,transparent 58%),
+ linear-gradient(135deg,#070b2b,#10103d 55%,#07172f)!important}
+.layout{display:grid!important;width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:minmax(245px,.88fr) minmax(0,1.6fr) minmax(220px,.9fr)!important;gap:14px!important;align-items:stretch!important}
+.login{grid-column:1!important;grid-row:1!important;min-width:0!important;width:100%!important}
+.landing-preview{grid-column:2/4!important;grid-row:1!important;min-width:0!important;width:100%!important;grid-template-columns:minmax(0,1.5fr) minmax(200px,.85fr)!important}
+.landing-discover,.landing-side,.landing-box{min-width:0!important}
+.landing-demo{background-image:linear-gradient(0deg,rgba(2,5,25,.94),rgba(2,5,25,.04) 78%),url("getme-bg.jpg")!important;background-size:cover,300% auto!important;background-repeat:no-repeat!important}
+.landing-demo:nth-child(1){background-position:center,15% 35%!important}
+.landing-demo:nth-child(2){background-position:center,38% 35%!important}
+.landing-demo:nth-child(3){background-position:center,62% 35%!important}
+.landing-demo:nth-child(4){background-position:center,85% 35%!important}
+.room-preview{background-image:linear-gradient(0deg,rgba(3,5,28,.7),rgba(3,5,28,.1)),url("getme-bg.jpg")!important;background-size:cover,cover!important;background-position:center,center 30%!important}
+@media(max-width:1100px){
+ .wrap{width:100%!important;padding-inline:16px!important}
+ .layout{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ .login{order:2!important;width:100%!important;max-width:none!important}
+ .landing-preview{order:1!important;width:100%!important;display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(200px,.85fr)!important}
+ .hero-title{margin-top:22px!important}
+}
+@media(max-width:680px){
+ .wrap{padding-inline:12px!important}
+ .landing-preview{grid-template-columns:minmax(0,1fr)!important}
+ .landing-side{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important}
+ .landing-demo{height:150px!important}
+ .matches-box,.rooms-box{min-height:170px!important}
+ .hero-title h2{font-size:2rem!important}
+}
+
 </style>
 </head>
 <body><div class="wrap">
