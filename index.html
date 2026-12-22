@@ -58,6 +58,53 @@
   .login{display:block!important;visibility:visible!important}
   .shots{display:block!important;visibility:visible!important}
 }
+
+/* GetME official Midnight Blue + Electric Cyan identity */
+:root{color-scheme:dark}
+body{
+ background:
+ linear-gradient(110deg,rgba(3,13,35,.86) 0%,rgba(4,24,52,.78) 48%,rgba(2,35,53,.74) 100%),
+ url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=88") center center/cover fixed no-repeat!important;
+ background-color:#04152f!important
+}
+body:before{
+ background:
+ radial-gradient(ellipse at 82% 12%,rgba(0,220,255,.20),transparent 38%),
+ radial-gradient(ellipse at 12% 82%,rgba(0,130,255,.16),transparent 42%),
+ linear-gradient(0deg,rgba(2,10,27,.30),transparent 58%)!important
+}
+.brand span,.showcase-title h2 span{color:#19e1f2!important}
+.login,.shot{
+ background:linear-gradient(145deg,rgba(5,35,66,.94),rgba(3,20,44,.94))!important;
+ border:1px solid rgba(0,213,255,.48)!important;
+ box-shadow:0 18px 55px rgba(0,8,25,.42),0 0 22px rgba(0,196,255,.08)!important;
+ backdrop-filter:blur(12px)
+}
+.field input{
+ background:rgba(3,17,39,.92)!important;
+ border:1px solid rgba(67,180,224,.48)!important
+}
+.field input:focus{border-color:#19e1f2!important;box-shadow:0 0 0 3px rgba(25,225,242,.12)}
+.btn{
+ background:linear-gradient(100deg,#00c8e8,#16e0e7)!important;
+ color:#03162d!important;
+ box-shadow:0 8px 24px rgba(0,208,232,.22)
+}
+.switch,.status{color:#28e5f1!important}
+.forgot{color:#c0d7e9!important}
+.shothead,.login h1,.shots h2{color:#f5fbff!important}
+.showcase-title span,.feedmeta{color:#b8d6e8!important}
+.pill{color:#50f4d0!important;background:rgba(0,220,190,.13)!important;border:1px solid rgba(0,220,190,.20)}
+.tile:after{background:linear-gradient(transparent,rgba(2,12,29,.92))!important}
+.roomphoto span{background:rgba(3,20,43,.88)!important;border:1px solid rgba(0,220,255,.28)}
+.stats{color:#c4dceb!important}
+.stats b{color:#f7fdff!important}
+.avatar{border:2px solid #16dce9}
+footer{color:#a4c4d7!important}
+@media(min-width:901px){
+ .layout{grid-template-columns:minmax(300px,370px) minmax(0,1fr)!important;gap:clamp(26px,3vw,42px)!important}
+}
+
 </style>
 </head>
 <body><div class="wrap">
