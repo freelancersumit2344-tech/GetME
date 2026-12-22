@@ -149,6 +149,35 @@ body{
 @media(max-width:900px){.home-profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.home-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-member-photo{height:175px}.home-welcome{align-items:flex-start}.home-side-grid{grid-template-columns:1fr}.home-toolbar{align-items:flex-start}.home-section-heading{align-items:flex-start;flex-direction:column}.home-section-heading .status{text-align:left}}
 
+
+/* Toki-inspired GetME app home refresh */
+.home-dashboard{grid-column:1/-1;width:100%;max-width:1180px;margin:0 auto;padding:0 0 12px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.home-welcome{padding:17px 18px 20px;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:linear-gradient(115deg,rgba(11,25,65,.96),rgba(44,12,67,.94));box-shadow:0 10px 32px rgba(0,0,0,.22)}
+.home-welcome h2{font-size:clamp(1.35rem,3vw,2.05rem);max-width:620px}
+.home-welcome p{font-size:.88rem}
+.home-toolbar{display:grid;gap:12px;justify-content:stretch;margin-top:14px;padding:0;border:0}
+.home-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 5px}
+.home-tabs button{border:0;border-radius:9px;padding:10px 17px;background:rgba(255,255,255,.08);font-size:.88rem;white-space:nowrap}
+.home-tabs button.active{background:linear-gradient(110deg,#16d9ed,#55e6e7);box-shadow:0 5px 18px rgba(0,210,240,.22)}
+#discoverFilters{display:flex;gap:8px;overflow-x:auto}
+#discoverFilters button{padding:7px 15px;border-color:rgba(255,255,255,.15);background:rgba(10,20,52,.88);font-size:.8rem}
+.home-section-heading{margin:17px 2px 12px}
+.home-section-heading h3{font-size:1.12rem}
+.home-profile-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.home-member{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:#101b3c;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.home-member-photo{height:clamp(175px,22vw,265px);background:linear-gradient(135deg,#102c58,#40144a)}
+.home-member-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(3,8,27,.75));pointer-events:none}
+.home-member-info{padding:12px}
+.home-member-info strong{font-size:1rem}
+.home-member-info small{font-size:.73rem}
+.home-member-info .member-bio{min-height:34px}
+.home-member-actions button{border-radius:20px;padding:9px 5px}
+.home-side-grid{margin-top:17px}
+.home-feature{min-height:105px;border-radius:16px}
+.home-bottom-nav{margin:20px 0 0;padding:11px 4px calc(12px + env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(5,9,35,.97)}
+@media(max-width:760px){.home-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-member-photo{height:190px}.home-welcome{padding:15px}.home-edit{padding:8px 12px;font-size:.78rem}}
+@media(max-width:390px){.home-profile-grid{gap:8px}.home-member-photo{height:160px}.home-member-info{padding:9px}.home-member-actions{flex-direction:column}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -188,7 +217,7 @@ body{
 <button id="forgot" class="forgot" type="button">Forgot password?</button>
 </section>
 <section class="home-dashboard hidden" id="discoverPanel">
- <div class="home-welcome"><div><span class="eyebrow">WELCOME TO GETME</span><h2>Find your people. Make real connections.</h2><p>Meet new people, discover friends and start a conversation.</p></div><button class="home-edit" id="editMyProfile" type="button">Edit profile</button></div>
+ <div class="home-welcome"><div><span class="eyebrow">GETME · MEET NEW PEOPLE</span><h2>Discover people. Start something real.</h2><p>Find new friends, explore profiles and connect with your community.</p></div><button class="home-edit" id="editMyProfile" type="button">Edit profile</button></div>
  <div class="home-toolbar"><div class="home-tabs" id="memberTabs"><button class="active" data-feed="Recommended" type="button">Recommend</button><button data-feed="New" type="button">New Users</button><button data-feed="Featured" type="button">Featured</button></div><div class="filters" id="discoverFilters"><button type="button" data-gender="All" class="active">All</button><button type="button" data-gender="Male">♂ Boys</button><button type="button" data-gender="Female">♀ Girls</button></div></div>
  <div class="home-section-heading"><h3 id="feedTitle">Recommended for you</h3><span id="discoverStatus" class="status">Loading members…</span></div>
  <div class="home-profile-grid" id="realProfileGrid"></div>
