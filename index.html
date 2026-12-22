@@ -782,7 +782,52 @@ body.authenticated-home .toki-story-strip,body.authenticated-home .toki-promo-ro
 }
 
 </style>
-</head>
+<style>
+/* Toki video reference: warm social-app visual system */
+body.authenticated-home{background:#f8f3ee!important;color:#302a30!important}
+body.authenticated-home main,body.authenticated-home .wrap{background:transparent!important;color:#302a30!important}
+body.authenticated-home .home-dashboard{max-width:560px!important;margin:0 auto!important;padding:8px 12px 90px!important}
+body.authenticated-home .toki-home-top,body.authenticated-home .home-subpage{background:#fffaf6!important;color:#302a30!important;border:1px solid #f0e5dc!important;border-radius:18px!important;box-shadow:0 5px 18px rgba(100,65,40,.06)!important}
+body.authenticated-home .toki-home-top h1,body.authenticated-home .toki-feed-head h2,body.authenticated-home .home-subpage h2{color:#302a30!important}
+body.authenticated-home .toki-home-top p,body.authenticated-home .toki-feed-head .status,body.authenticated-home .home-subpage p{color:#92847d!important}
+body.authenticated-home .toki-feed-head{padding:4px 5px!important}
+body.authenticated-home .toki-kicker{color:#e88c59!important}
+body.authenticated-home .home-tabs button,body.authenticated-home #discoverFilters button{background:#fff!important;border:1px solid #eee1d8!important;color:#76665e!important}
+body.authenticated-home .home-tabs button.active,body.authenticated-home #discoverFilters button.active{background:#f38b54!important;border-color:#f38b54!important;color:#fff!important;box-shadow:0 3px 10px #f38b5433!important}
+body.authenticated-home .home-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+body.authenticated-home .toki-member{background:#fff!important;border:1px solid #f0e5dc!important;box-shadow:0 4px 14px rgba(80,55,40,.08)!important}
+body.authenticated-home .toki-member .home-member-photo{height:clamp(190px,48vw,270px)!important}
+body.authenticated-home .toki-online{background:#fffaf0!important;color:#8c7465!important}
+body.authenticated-home .toki-online.is-online{background:#e8f7e9!important;color:#36874b!important}
+body.authenticated-home .toki-member-actions .connect-member{background:#f28a50!important;color:white!important;border:0!important}
+body.authenticated-home .toki-member-actions .view-member{background:#ffffff22!important}
+body.authenticated-home .home-bottom-nav{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:max(7px,env(safe-area-inset-bottom))!important;width:min(calc(100% - 20px),540px)!important;margin:0!important;padding:8px 7px calc(8px + env(safe-area-inset-bottom))!important;background:#292433!important;border:0!important;border-radius:20px!important;box-shadow:0 8px 25px #28203335!important;z-index:99!important}
+body.authenticated-home .home-bottom-nav button{color:#d5cfda!important}
+body.authenticated-home .home-bottom-nav button.active{color:#ffad68!important}
+body.authenticated-home .home-subpage{padding:14px 12px 30px!important;min-height:65vh!important;text-align:left!important}
+body.authenticated-home .toki-me{color:#302a30!important}
+body.authenticated-home .toki-profile-head,body.authenticated-home .toki-social-stats,body.authenticated-home .toki-recharge,body.authenticated-home .toki-tools,body.authenticated-home .toki-games,body.authenticated-home .toki-extra{background:#fff!important;border:1px solid #f0e5dc!important;border-radius:17px!important;box-shadow:0 4px 14px rgba(80,55,40,.06)!important}
+body.authenticated-home .toki-profile-text h2,body.authenticated-home .toki-tools h3,body.authenticated-home .toki-games h3{color:#302a30!important}
+body.authenticated-home .toki-social-stats span,body.authenticated-home .toki-profile-text small{color:#97877f!important}
+body.authenticated-home .toki-edit,body.authenticated-home .toki-recharge-row,body.authenticated-home .toki-rank-cards button,body.authenticated-home .toki-tools-grid button,body.authenticated-home .toki-games-grid button,body.authenticated-home .toki-extra button{color:#50434a!important}
+body.authenticated-home .toki-edit,.toki-rank-cards button,.toki-tools-grid button,.toki-games-grid button{background:#fff8f3!important;border:1px solid #f1e4da!important;border-radius:13px!important}
+body.authenticated-home .toki-recharge{background:linear-gradient(120deg,#fff0d9,#ffe7e5)!important}
+body.authenticated-home .toki-recharge-row{background:transparent!important}
+body.authenticated-home .toki-extra button{border-bottom:1px solid #f2e9e3!important}
+body.authenticated-home .moments-shell,body.authenticated-home .rooms-shell,body.authenticated-home .messages-page{max-width:540px!important;color:#302a30!important}
+body.authenticated-home .feature-head h2,body.authenticated-home .messages-heading h2{color:#302a30!important}
+body.authenticated-home .feature-head p,body.authenticated-home .messages-heading p{color:#96867e!important}
+body.authenticated-home .feature-form{background:#fff!important;border:1px solid #f0e5dc!important;border-radius:16px!important;box-shadow:0 4px 14px rgba(80,55,40,.06)!important}
+body.authenticated-home .feature-form input,body.authenticated-home .feature-form textarea,body.authenticated-home .feature-form select{background:#fffaf6!important;border:1px solid #eee0d7!important;color:#302a30!important}
+body.authenticated-home .feature-form button,body.authenticated-home .feature-action{background:linear-gradient(100deg,#f5a15f,#ed7c62)!important;color:#fff!important;border:0!important;border-radius:22px!important}
+body.authenticated-home .moment-card,body.authenticated-home .room-card,body.authenticated-home .conversation-list{background:#fff!important;border:1px solid #f0e5dc!important;border-radius:16px!important;color:#302a30!important;box-shadow:0 4px 14px rgba(80,55,40,.06)!important}
+body.authenticated-home .moment-author small,body.authenticated-home .moment-comments,body.authenticated-home .room-card p,body.authenticated-home .room-meta{color:#95867e!important}
+body.authenticated-home .moment-actions button{background:#fff5ef!important;border:1px solid #f0e2d9!important;color:#76584c!important}
+body.authenticated-home .conversation-row{color:#302a30!important;border-bottom:1px solid #f3ebe5!important}
+body.authenticated-home .conversation-copy small,body.authenticated-home .conversation-tail>small{color:#9b8b83!important}
+body.authenticated-home .conversation-row>strong{color:#e98b58!important}
+@media(min-width:700px){body.authenticated-home .home-dashboard{max-width:560px!important}}
+</style></head>
 <body><div class="wrap">
 <header class="topbar">
  <div class="brand"><span class="heartmark">♡</span> Get<span>ME</span></div>
