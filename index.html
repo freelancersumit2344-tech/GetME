@@ -92,6 +92,35 @@ body:after{content:"♡";position:fixed;z-index:0;pointer-events:none;top:48px;l
  .layout{grid-template-columns:1fr}.login,.side-panels{grid-column:auto}.side-panels{grid-template-columns:1fr}
  .profile-card{height:155px}.trustbar{gap:12px}.trustbar>div{min-width:44%}
 }
+
+/* Final visual pass: stronger top social-photo stage and compact neon dashboard */
+body{
+ background:
+  linear-gradient(180deg,rgba(4,6,29,.08) 0%,rgba(4,7,31,.16) 235px,rgba(5,7,31,.92) 430px,rgba(5,7,31,.99) 100%),
+  linear-gradient(90deg,rgba(3,5,25,.20),transparent 22%,transparent 78%,rgba(3,5,25,.20)),
+  url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90") center 0/100% 430px no-repeat,
+  radial-gradient(ellipse at 50% 68%,rgba(88,30,145,.45),transparent 54%),
+  linear-gradient(135deg,#070a2b 0%,#0b103a 52%,#080b2c 100%)!important;
+ background-color:#080b2c!important
+}
+.hero-title{margin-top:4px!important;margin-bottom:16px!important}
+.hero-title h2{font-size:clamp(2rem,3.2vw,3rem)!important;letter-spacing:-.055em!important}
+.hero-title h2 i{color:#10e8f4!important}
+.login,.discover-panel,.side-card{backdrop-filter:blur(15px)!important}
+.login{background:linear-gradient(145deg,rgba(7,8,42,.97),rgba(13,7,42,.96))!important}
+.discover-panel{background:linear-gradient(145deg,rgba(4,16,51,.97),rgba(5,11,42,.96))!important}
+.side-card{background:linear-gradient(145deg,rgba(8,9,43,.97),rgba(9,9,39,.96))!important}
+.profile-card{height:clamp(145px,18vh,190px)!important}
+.profile-card img{object-position:center 34%!important}
+.trustbar{margin-top:15px!important;padding-top:12px!important}
+@media(min-width:1000px) and (min-height:650px){
+ .wrap{grid-template-rows:42px 74px auto 52px!important}
+ .layout{align-items:start!important}
+}
+@media(max-width:999px){
+ body{background-size:auto,auto,auto 360px,auto,auto!important}
+}
+
 </style>
 </head>
 <body><div class="wrap">
