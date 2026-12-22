@@ -308,6 +308,36 @@ body{
  .profile-grid{gap:11px!important}
 }
 
+
+/* Match the approved GetME social-party direction while preserving live controls */
+html,body{min-height:100%;background:#070b2a!important}
+body{
+ background:
+  linear-gradient(180deg,rgba(4,7,31,.38) 0%,rgba(4,8,34,.78) 38%,rgba(4,7,32,.92) 100%),
+  linear-gradient(90deg,rgba(2,7,30,.42),rgba(4,9,35,.18) 50%,rgba(2,7,30,.42)),
+  url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90") center 38%/cover fixed no-repeat!important;
+ background-color:#070b2a!important
+}
+body:before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background:
+  radial-gradient(ellipse 32% 30% at 10% 20%,rgba(0,195,255,.18),transparent 72%),
+  radial-gradient(ellipse 35% 34% at 88% 18%,rgba(255,35,190,.24),transparent 72%),
+  radial-gradient(ellipse 55% 20% at 50% 100%,rgba(0,115,255,.25),transparent 75%)!important
+}
+body:after{
+ content:"♡";position:fixed!important;z-index:0!important;pointer-events:none!important;
+ top:7%;left:5%;font-size:clamp(38px,6vw,90px)!important;color:rgba(255,55,205,.72)!important;
+ text-shadow:0 0 14px #ff35c8,0 0 42px rgba(255,35,200,.6)!important;
+ opacity:.65!important
+}
+.wrap{position:relative!important;z-index:1!important}
+.login{border:2px solid #ff4fc3!important;box-shadow:0 0 22px rgba(255,45,190,.32),0 14px 42px rgba(0,0,0,.4)!important}
+.discover-panel{border:2px solid #12dcff!important;box-shadow:0 0 22px rgba(0,210,255,.28),0 14px 42px rgba(0,0,0,.4)!important}
+.side-card:first-child{border:2px solid #ff4fc3!important;box-shadow:0 0 20px rgba(255,45,190,.28)!important}
+.side-card:last-child{border:2px solid #13dfff!important;box-shadow:0 0 20px rgba(0,210,255,.25)!important}
+@media(max-width:650px){body{background-attachment:scroll!important}}
+
 </style>
 </head>
 <body><div class="wrap">
