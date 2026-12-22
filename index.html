@@ -205,6 +205,55 @@ body:after{
  opacity:1!important
 }
 
+
+/* GetME neon connection theme — cyan for boys, magenta for girls */
+:root{--getme-cyan:#12e7f5;--getme-pink:#ff4fc3;--getme-blue:#328bff}
+body{
+ background:
+  linear-gradient(105deg,rgba(3,8,31,.83) 0%,rgba(6,12,43,.68) 48%,rgba(5,8,34,.79) 100%),
+  radial-gradient(ellipse at 8% 88%,rgba(255,47,191,.30),transparent 38%),
+  radial-gradient(ellipse at 92% 8%,rgba(0,211,245,.26),transparent 40%),
+  url("https://images.unsplash.com/photo-1758275557348-23950a3ddeae?auto=format&fit=crop&fm=jpg&q=85&w=2400") center 38%/cover fixed no-repeat!important;
+}
+body:before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background:
+  radial-gradient(ellipse 40% 14% at 8% 48%,rgba(255,65,200,.32),transparent 72%),
+  radial-gradient(ellipse 44% 15% at 92% 55%,rgba(0,220,255,.28),transparent 72%),
+  radial-gradient(ellipse 58% 20% at 50% 105%,rgba(100,48,255,.30),transparent 75%)!important;
+ filter:blur(16px)!important;opacity:1!important
+}
+body:after{
+ content:"♡   ♡";position:fixed!important;inset:auto 0 0!important;height:125px!important;z-index:0!important;pointer-events:none!important;
+ display:flex!important;align-items:center!important;justify-content:space-around!important;
+ color:rgba(255,78,195,.32)!important;font-size:clamp(2rem,5vw,5rem)!important;letter-spacing:12vw!important;
+ text-shadow:0 0 22px rgba(255,50,190,.6)!important;
+ background:linear-gradient(0deg,rgba(7,9,42,.62),transparent)!important;opacity:.55!important
+}
+.wrap{position:relative!important;z-index:1!important}
+.login,.discover-panel,.side-card{
+ border:1px solid rgba(31,218,255,.78)!important;
+ box-shadow:0 12px 42px rgba(0,0,0,.34),0 0 18px rgba(0,210,255,.13),inset 0 0 22px rgba(24,100,190,.06)!important;
+ background:linear-gradient(145deg,rgba(5,20,54,.96),rgba(6,10,38,.96))!important
+}
+.login{border-color:rgba(255,76,199,.76)!important;box-shadow:0 12px 42px rgba(0,0,0,.35),0 0 22px rgba(255,55,190,.17)!important}
+.login .field input{border-color:#328bff!important}
+.btn,.top-cta,.chat-cta{background:linear-gradient(100deg,#08cce9,#12e7f5)!important;box-shadow:0 0 18px rgba(0,218,245,.2)!important}
+.switch{color:#ff62cb!important}
+.filters span:first-child{border-color:#12cffa!important;color:#73eaff!important}
+.filters span:nth-child(2){border-color:#ff4fc3!important;color:#ff83d8!important}
+.filters b{background:linear-gradient(100deg,#0ccfe9,#12e7f5)!important;color:#03172b!important}
+.profile-card{border:2px solid #12d9f3!important;box-shadow:0 0 12px rgba(0,211,245,.12)!important}
+.profile-card:nth-child(odd){border-color:#ff4fc3!important;box-shadow:0 0 14px rgba(255,79,195,.18)!important}
+.match-avatars img:nth-child(even){border-color:#ff4fc3!important;box-shadow:0 0 12px rgba(255,79,195,.24)!important}
+.match-avatars img:nth-child(odd){border-color:#12d9f3!important}
+.side-panels>.side-card:first-child{border-color:rgba(255,79,195,.72)!important;box-shadow:0 0 18px rgba(255,79,195,.12)!important}
+.join-pill{border-color:#ff4fc3!important;color:#ff7ed4!important}
+.live-photo div b{background:linear-gradient(100deg,#f02b91,#ff4fc3)!important}
+.trustbar>div>b{color:#12dff3!important}
+.trustbar>div:last-child>b{color:#ff62cb!important}
+@media(max-width:650px){body{background-attachment:scroll!important}body:after{height:70px!important}}
+
 </style>
 </head>
 <body><div class="wrap">
