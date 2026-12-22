@@ -13,7 +13,7 @@ body{min-height:100vh;overflow-x:hidden;color:#f8faff;position:relative;isolatio
  background:
  linear-gradient(180deg,rgba(5,7,32,.10) 0%,rgba(5,8,34,.30) 220px,rgba(5,8,34,.88) 420px,rgba(5,8,34,.98) 100%),
  linear-gradient(90deg,rgba(4,7,30,.28),rgba(4,7,30,.04) 50%,rgba(4,7,30,.28)),
- url("https://freelancersumit2344-tech.github.io/GetME/getme-bg.jpg") center 4%/100% 390px no-repeat,
+ url("getme-bg.jpg") center 4%/100% 390px no-repeat,
  radial-gradient(ellipse at 50% 75%,#1a1050 0,transparent 58%),
  linear-gradient(135deg,#070b2b,#10103d 55%,#07172f)}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -98,7 +98,7 @@ body{
  background:
   linear-gradient(180deg,rgba(4,6,29,.08) 0%,rgba(4,7,31,.16) 235px,rgba(5,7,31,.92) 430px,rgba(5,7,31,.99) 100%),
   linear-gradient(90deg,rgba(3,5,25,.20),transparent 22%,transparent 78%,rgba(3,5,25,.20)),
-  url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90") center 0/100% 430px no-repeat,
+  url("getme-bg.jpg") center 0/100% 430px no-repeat,
   radial-gradient(ellipse at 50% 68%,rgba(88,30,145,.45),transparent 54%),
   linear-gradient(135deg,#070a2b 0%,#0b103a 52%,#080b2c 100%)!important;
  background-color:#080b2c!important
@@ -121,16 +121,40 @@ body{
  body{background-size:auto,auto,auto 360px,auto,auto!important}
 }
 
-</style>
+
+/* Authenticated profile editor */
+.profile-editor{grid-column:1/-1;max-width:760px;width:100%;margin:0 auto;padding:22px;border:2px solid #17e5f5;border-radius:20px;background:linear-gradient(145deg,rgba(5,13,45,.98),rgba(12,8,47,.98));box-shadow:0 0 22px rgba(0,220,255,.28)}
+.profile-editor h2{margin:0 0 6px}.profile-editor p{color:#d3e2fa;margin:0 0 16px}
+.profile-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.profile-form .field{margin:0}.profile-form .wide{grid-column:1/-1}
+.profile-form textarea{width:100%;min-height:94px;resize:vertical;padding:11px 12px;border:1.5px solid #388cff;border-radius:10px;background:#061438;color:white;font:inherit}
+.profile-actions{display:flex;gap:10px;align-items:center}.profile-actions button{flex:1}
+.profile-note{font-size:.8rem;color:#a9c6e8!important;margin-top:10px!important}
+@media(max-width:650px){.profile-form{grid-template-columns:1fr}.profile-form .wide{grid-column:auto}.profile-actions{flex-direction:column}}
+\n</style>
 </head>
 <body><div class="wrap">
 <header class="topbar">
  <div class="brand"><span class="heartmark">♡</span> Get<span>ME</span></div>
  
- <button class="top-cta" type="button" onclick="document.getElementById('switchMode').click()">Create Account</button>
+ <button id="topCreate" class="top-cta" type="button" onclick="document.getElementById('switchMode').click()">Create Account</button>
 </header>
 <div class="hero-title"><h2>Meet <i>• Chat •</i> Connect</h2><p>A friendly space for Boys &amp; Girls to make real connections <b>♥</b></p></div>
 <main class="layout">
+<section id="profileEditor" class="profile-editor hidden">
+ <h2>Complete your GetME profile</h2>
+ <p>Add a few details so people can recognise you. You can edit these later.</p>
+ <form id="profileForm" class="profile-form">
+  <div class="field"><label for="profileName">Display name</label><input id="profileName" maxlength="60" required></div>
+  <div class="field"><label for="profileUsername">Username</label><input id="profileUsername" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required placeholder="3–24 letters, numbers or _"></div>
+  <div class="field"><label for="profileLocation">City / location</label><input id="profileLocation" maxlength="80" placeholder="e.g. Gurugram"></div>
+  <div class="field"><label for="profileWebsite">Website (optional)</label><input id="profileWebsite" type="url" maxlength="200" placeholder="https://"></div>
+  <div class="field wide"><label for="profileAvatar">Profile photo URL (optional)</label><input id="profileAvatar" type="url" maxlength="500" placeholder="https://..."></div>
+  <div class="field wide"><label for="profileBio">About you</label><textarea id="profileBio" maxlength="300" placeholder="Write a short introduction (max 300 characters)"></textarea></div>
+  <div class="profile-actions wide"><button class="btn" id="saveProfile" type="submit">Save profile</button><button class="btn" id="signOut" type="button">Log out</button></div>
+ </form>
+ <p class="status" id="profileStatus" role="status"></p>
+ <p class="profile-note">Safety note: GetME profile setup is intended for adults aged 18 and above. Do not include your phone number, home address or other private information in your bio.</p>
+</section>
 <section class="login">
 <h1 id="formTitle">Welcome back</h1>
 <p class="sub" id="formHint">Log in to your GetME account.</p>
@@ -168,12 +192,17 @@ body{
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://lmqzgekcmmjnpbksnean.supabase.co','sb_publishable_TFgu3cLSMdnXwm6FLs1Cyg_hx_BIHfZ');
-const form=document.getElementById('authForm'),status=document.getElementById('status');let mode='login';
+const form=document.getElementById('authForm'),status=document.getElementById('status');let mode='login',currentUser=null;
 function message(s){status.textContent=s}
 function setMode(next){mode=next;document.getElementById('formTitle').textContent=next==='signup'?'Create your account':'Welcome back';document.getElementById('formHint').textContent=next==='signup'?'Register with your email address to join GetME.':'Log in to your GetME account.';document.getElementById('nameWrap').classList.toggle('hidden',next!=='signup');document.getElementById('submitAuth').textContent=next==='signup'?'Create account':'Log in';document.getElementById('switchMode').textContent=next==='signup'?'Already have an account? Log in':'New to GetME? Create account';document.getElementById('password').autocomplete=next==='signup'?'new-password':'current-password';message('')}
 document.getElementById('switchMode').onclick=()=>setMode(mode==='login'?'signup':'login');
-form.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value,name=document.getElementById('displayName').value.trim(),button=document.getElementById('submitAuth');button.disabled=true;button.textContent='Please wait…';message('');
-try{if(mode==='signup'){const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session){await ensureProfile(data.user,name);message('Account created. You are signed in.')}else message('Registration submitted. Please check your email and verify your account.')}else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await ensureProfile(data.user,data.user.user_metadata?.display_name||'');message('Login successful. Welcome to GetME.')}}catch(err){message(err.message||'Unable to continue. Please try again.')}finally{button.disabled=false;button.textContent=mode==='signup'?'Create account':'Log in'}});
 async function ensureProfile(user,name){if(!user)return;const base=(user.email?.split('@')[0]||'member').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,18)||'member';const {error}=await supabase.from('profiles').upsert({id:user.id,display_name:name||user.user_metadata?.display_name||base,username:base+'_'+user.id.slice(0,6)},{onConflict:'id',ignoreDuplicates:true});if(error)console.warn('Profile bootstrap:',error.message)}
+async function showProfile(user){currentUser=user;document.querySelector('.login').classList.add('hidden');document.getElementById('profileEditor').classList.remove('hidden');document.querySelector('.discover-panel').classList.add('hidden');document.querySelector('.side-panels').classList.add('hidden');document.querySelector('.trustbar').classList.add('hidden');document.getElementById('topCreate').classList.add('hidden');const pStatus=document.getElementById('profileStatus');pStatus.textContent='Loading your profile…';let {data,error}=await supabase.from('profiles').select('display_name,username,location,website,bio,avatar_url').eq('id',user.id).maybeSingle();if(error){pStatus.textContent='Could not load profile: '+error.message;return}if(!data){await ensureProfile(user,user.user_metadata?.display_name||'');({data,error}=await supabase.from('profiles').select('display_name,username,location,website,bio,avatar_url').eq('id',user.id).maybeSingle())}if(data){document.getElementById('profileName').value=data.display_name||'';document.getElementById('profileUsername').value=data.username||'';document.getElementById('profileLocation').value=data.location||'';document.getElementById('profileWebsite').value=data.website||'';document.getElementById('profileBio').value=data.bio||'';document.getElementById('profileAvatar').value=data.avatar_url||''}pStatus.textContent='You are signed in. Update your details and save.'}
+form.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value,name=document.getElementById('displayName').value.trim(),button=document.getElementById('submitAuth');button.disabled=true;button.textContent='Please wait…';message('');
+try{if(mode==='signup'){const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session){await ensureProfile(data.user,name);await showProfile(data.user);message('')}else message('Registration submitted. Please check your email and verify your account.')}else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await ensureProfile(data.user,data.user.user_metadata?.display_name||'');await showProfile(data.user)}}catch(err){message(err.message||'Unable to continue. Please try again.')}finally{button.disabled=false;button.textContent=mode==='signup'?'Create account':'Log in'}});
+document.getElementById('profileForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return;const button=document.getElementById('saveProfile'),pStatus=document.getElementById('profileStatus');const username=document.getElementById('profileUsername').value.trim().toLowerCase();if(!/^[a-z0-9_]{3,24}$/.test(username)){pStatus.textContent='Username must be 3–24 characters: letters, numbers or underscore.';return}const website=document.getElementById('profileWebsite').value.trim(),avatar=document.getElementById('profileAvatar').value.trim();button.disabled=true;button.textContent='Saving…';pStatus.textContent='';try{const {error}=await supabase.from('profiles').upsert({id:currentUser.id,display_name:document.getElementById('profileName').value.trim(),username,location:document.getElementById('profileLocation').value.trim()||null,website:website||null,bio:document.getElementById('profileBio').value.trim(),avatar_url:avatar||null,updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;pStatus.textContent='Profile saved successfully.'}catch(err){pStatus.textContent=err.code==='23505'?'That username is already taken. Please choose another.':(err.message||'Unable to save profile.')}finally{button.disabled=false;button.textContent='Save profile'}});
+document.getElementById('signOut').onclick=async()=>{const {error}=await supabase.auth.signOut();if(error){document.getElementById('profileStatus').textContent=error.message;return}location.reload()};
 document.getElementById('forgot').onclick=async()=>{const email=document.getElementById('email').value.trim();if(!email){message('Enter your email address first.');return}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});message(error?error.message:'If this email is registered, a password-reset link will arrive shortly.')};
+const {data:{session}}=await supabase.auth.getSession();if(session?.user)await showProfile(session.user);
+supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session?.user&&!currentUser)showProfile(session.user)});
 </script></body></html>
