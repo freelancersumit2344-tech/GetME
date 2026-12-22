@@ -98,6 +98,20 @@ linear-gradient(135deg,#050d20 0%,#081b35 52%,#062638 100%);background-attachmen
  .profile-card{height:155px}
  .trustbar{gap:12px}.trustbar>div{min-width:44%}
 }
+
+/* Remove unused vertical space inside discovery and match cards */
+@media(min-width:1000px){
+ .layout{align-items:start!important;grid-template-rows:auto!important}
+ .discover-panel{height:auto!important;align-self:start!important}
+ .profile-card{height:clamp(125px,16vh,165px)!important}
+ .side-panels{height:auto!important;align-self:start!important;grid-template-rows:auto auto!important;align-content:start!important}
+ .side-panels>.side-card:first-child{height:auto!important;min-height:0!important;padding-bottom:14px!important}
+ .side-panels>.side-card:last-child{height:auto!important;min-height:0!important}
+ .match-avatars{justify-content:flex-start!important;gap:clamp(18px,3vw,38px)!important}
+ .live-photo{height:clamp(92px,11vh,120px)!important}
+ .login{align-self:start!important}
+}
+
 </style>
 </head>
 <body><div class="wrap">
