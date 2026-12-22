@@ -254,6 +254,60 @@ body:after{
 .trustbar>div:last-child>b{color:#ff62cb!important}
 @media(max-width:650px){body{background-attachment:scroll!important}body:after{height:70px!important}}
 
+
+/* Strong, unmistakable GetME social theme */
+body{
+ background:
+  linear-gradient(105deg,rgba(3,7,27,.78),rgba(5,10,38,.58) 50%,rgba(4,8,29,.76)),
+  radial-gradient(ellipse at 8% 10%,rgba(255,45,190,.48),transparent 42%),
+  radial-gradient(ellipse at 92% 8%,rgba(0,218,255,.42),transparent 42%),
+  url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2200&q=90") center/cover fixed no-repeat!important;
+}
+.wrap{position:relative!important;z-index:1!important}
+.hero-title h2{font-size:clamp(2rem,3.1vw,3rem)!important;text-shadow:0 3px 24px rgba(0,0,0,.55)!important}
+.hero-title h2 i{color:#19e8ff!important;text-shadow:0 0 20px rgba(0,220,255,.6)!important}
+.hero-title p{font-weight:650!important;text-shadow:0 2px 12px #061329!important}
+.login,.discover-panel,.side-card{
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(145deg,rgba(5,18,48,.96),rgba(10,10,39,.94))!important;
+ border:1.5px solid rgba(26,220,255,.9)!important;
+ box-shadow:0 16px 42px rgba(0,0,0,.38),0 0 25px rgba(0,204,255,.19),inset 0 0 28px rgba(20,120,220,.10)!important;
+}
+.login{border-color:#ff55c9!important;box-shadow:0 16px 42px rgba(0,0,0,.4),0 0 28px rgba(255,55,194,.22),inset 0 0 28px rgba(255,55,194,.07)!important}
+.login:before,.discover-panel:before,.side-card:before{
+ content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;opacity:.8;
+ background:linear-gradient(125deg,rgba(255,255,255,.07),transparent 32%,transparent 68%,rgba(0,220,255,.06))
+}
+.login h1{color:#fff!important}
+.login .field input{border-color:#398bff!important;background:rgba(3,14,42,.94)!important}
+.btn,.top-cta,.chat-cta{background:linear-gradient(100deg,#06bfe9,#1cecf1)!important;color:#03142d!important;box-shadow:0 0 22px rgba(0,224,255,.34)!important}
+.switch{color:#ff68d0!important}
+.forgot{color:#d9e9ff!important}
+.filters span:first-child{background:rgba(0,157,255,.18)!important;border-color:#299bff!important;color:#8fd6ff!important}
+.filters span:nth-child(2){background:rgba(255,54,183,.16)!important;border-color:#ff55c9!important;color:#ff9add!important}
+.filters b{background:linear-gradient(120deg,#00c8ed,#19e7f3)!important;color:#03142d!important;box-shadow:0 0 16px rgba(0,220,255,.4)!important}
+.profile-card{border:2px solid #25dfff!important;box-shadow:0 0 17px rgba(0,213,255,.25)!important}
+.profile-card:nth-child(odd){border-color:#ff55c9!important;box-shadow:0 0 18px rgba(255,65,190,.27)!important}
+.profile-card:nth-child(even){border-color:#28c8ff!important}
+.profile-caption b{font-size:.9rem!important;text-shadow:0 2px 8px #000!important}
+.like{color:white!important;text-shadow:0 0 10px #ff4fbe,0 2px 6px #000!important}
+.matches{border-color:#ff55c9!important;box-shadow:0 0 26px rgba(255,65,190,.22)!important}
+.match-avatars img{width:clamp(44px,4.3vw,60px)!important;border-width:3px!important}
+.match-avatars img:nth-child(odd){border-color:#20e5f5!important;box-shadow:0 0 15px rgba(0,220,255,.4)!important}
+.match-avatars img:nth-child(even){border-color:#ff55c9!important;box-shadow:0 0 15px rgba(255,65,190,.4)!important}
+.live-card{border-color:#27dff3!important}
+.join-pill{border-color:#ff55c9!important;color:#ff8bd9!important;background:rgba(255,65,190,.12)!important}
+.live-photo{box-shadow:0 0 18px rgba(0,220,255,.18)!important}
+.live-photo div b{background:linear-gradient(100deg,#f02b91,#ff58c8)!important;box-shadow:0 0 14px rgba(255,50,175,.35)!important}
+.trustbar{padding:8px 18px!important;border-radius:18px!important;background:linear-gradient(90deg,rgba(5,12,40,.55),rgba(20,12,55,.68),rgba(5,12,40,.55))!important;backdrop-filter:blur(10px)!important}
+.trustbar>div>b{color:#1ee5f3!important;text-shadow:0 0 14px rgba(0,225,255,.5)!important}
+.trustbar>div:nth-child(even)>b,.trustbar>div:last-child>b{color:#ff62ca!important;text-shadow:0 0 14px rgba(255,65,190,.45)!important}
+@media(min-width:1000px){
+ .layout{grid-template-columns:minmax(260px,.94fr) minmax(390px,1.3fr) minmax(280px,.94fr)!important;gap:16px!important}
+ .discover-panel{padding:16px!important}
+ .profile-grid{gap:11px!important}
+}
+
 </style>
 </head>
 <body><div class="wrap">
