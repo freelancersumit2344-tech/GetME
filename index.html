@@ -695,6 +695,61 @@ body.authenticated-home .toki-quick-tools b{font-size:.82rem}
 body.authenticated-home .toki-quick-tools small{font-size:.68rem;color:#9990a5}
 @media(max-width:650px){body.authenticated-home .toki-search-row{grid-template-columns:1fr}body.authenticated-home .toki-location-filter{height:39px;text-align:left}body.authenticated-home .toki-discovery-banners{grid-template-columns:1fr}body.authenticated-home .toki-quick-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* Toki-inspired Home recreation — cream canvas, feature tiles and persistent dock */
+body.authenticated-home{background:#f7f4ef!important;color:#272438!important}
+body.authenticated-home .wrap{width:min(100% - 24px,1120px)!important;max-width:1120px!important;padding:10px 0 100px!important}
+body.authenticated-home .topbar{display:none!important}
+body.authenticated-home .home-dashboard{max-width:1050px!important}
+body.authenticated-home .toki-home-top{padding:0 0 15px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.authenticated-home .toki-appbar{display:flex;align-items:center;justify-content:space-between;padding:5px 3px 13px}
+body.authenticated-home .toki-app-brand{font-size:1.45rem;font-weight:1000;letter-spacing:-.05em;color:#242139}
+body.authenticated-home .toki-app-brand span{color:#8052d5;font-size:1.9rem;vertical-align:-2px}
+body.authenticated-home .toki-app-actions{display:flex;align-items:center;gap:9px}
+body.authenticated-home .toki-coin-pill{border:1px solid #eee4d9;border-radius:20px;background:#fff;padding:8px 13px;color:#9b6a30;font-weight:900}
+body.authenticated-home .toki-hi-button{border:0;border-radius:22px;padding:9px 17px;background:linear-gradient(110deg,#ff9d45,#ffbd63);color:#fff;font-weight:950;box-shadow:0 4px 12px #f0c69a;cursor:pointer}
+body.authenticated-home .toki-hi-button span{font-size:1.1rem;margin-left:4px}
+body.authenticated-home .toki-home-greeting{padding:18px 19px;border-radius:20px;background:linear-gradient(115deg,#f0e7ff,#fce7f1 58%,#fff0dc);border:1px solid #f0e4f0}
+body.authenticated-home .toki-home-greeting h1{font-size:clamp(1.45rem,3vw,2.15rem);color:#34264c}
+body.authenticated-home .toki-home-greeting p{color:#81738e}
+body.authenticated-home .toki-search-row{margin-top:12px}
+body.authenticated-home .toki-search{background:#fff;border-color:#eee7e0}
+body.authenticated-home .toki-location-filter{background:#fff;border-color:#eee7e0}
+body.authenticated-home .toki-promo-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.authenticated-home .toki-promo{min-height:82px;border-radius:17px;padding:12px;background:linear-gradient(135deg,#fff,#f9f4ff)!important;color:#40344f;border:1px solid #eee7f3;box-shadow:0 4px 14px rgba(50,37,75,.06)}
+body.authenticated-home .toki-promo.purple{background:linear-gradient(120deg,#eee4ff,#faf6ff)!important}
+body.authenticated-home .toki-promo.coral{background:linear-gradient(120deg,#ffe5ef,#fff7fa)!important}
+body.authenticated-home .toki-promo.gold{background:linear-gradient(120deg,#fff0d9,#fffaf2)!important}
+body.authenticated-home .toki-promo-icon{background:#fff;color:#8858ca;box-shadow:0 3px 9px rgba(70,45,100,.08)}
+body.authenticated-home .toki-promo small{color:#8d8296;opacity:1}
+body.authenticated-home .toki-promo>strong{color:#a38cbb}
+body.authenticated-home .toki-discovery-banners{grid-template-columns:1.1fr .9fr}
+body.authenticated-home .toki-wide-banner{min-height:105px;padding:16px;border-radius:17px}
+body.authenticated-home .toki-wide-banner.soullink{background:linear-gradient(120deg,#8757d1,#c18ae9)}
+body.authenticated-home .toki-wide-banner.video{background:linear-gradient(120deg,#e96a9f,#f3a2a9)}
+body.authenticated-home .toki-event-banner{background:linear-gradient(110deg,#fff,#fff2e7);border-color:#f2e5d7;color:#44394d}
+body.authenticated-home .toki-quick-tools button{border-color:#eee7e0;box-shadow:0 3px 12px rgba(50,37,75,.04)}
+body.authenticated-home .toki-story-strip{margin-top:13px;padding:14px;border:1px solid #eee7e0;border-radius:17px;background:#fff}
+body.authenticated-home .toki-story-heading{display:flex;justify-content:space-between;align-items:center;color:#3c334a}
+body.authenticated-home .toki-story-heading button{border:0;background:none;color:#8b60ca;font-weight:850}
+body.authenticated-home .toki-story-add{display:inline-grid;justify-items:center;gap:4px;margin-top:12px;padding:0;border:0;background:none;color:#51465d}
+body.authenticated-home .toki-story-add span{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;border:2px dashed #a77bd9;color:#9465cf;font-size:1.5rem;background:#f8f2ff}
+body.authenticated-home .toki-story-add b{font-size:.75rem}
+body.authenticated-home .toki-story-add small{font-size:.66rem;color:#9b92a4}
+body.authenticated-home .toki-story-note{display:inline-block;margin-left:15px;color:#a29aa9;font-size:.74rem}
+body.authenticated-home .toki-feed-head{margin-top:18px}
+body.authenticated-home .toki-feed-head h2{color:#322a3d}
+body.authenticated-home .toki-feed-controls{padding:10px 0}
+body.authenticated-home .home-profile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.authenticated-home .toki-member{box-shadow:0 4px 16px rgba(45,35,58,.10);border:1px solid #eee8e2}
+body.authenticated-home .toki-member-actions .connect-member{background:#ff9848}
+body.authenticated-home .home-bottom-nav{position:fixed!important;z-index:30;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));width:min(calc(100% - 24px),760px);margin:0!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;background:#252239!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:22px!important;box-shadow:0 12px 34px rgba(35,28,54,.25)!important;display:flex!important;justify-content:space-around;gap:4px}
+body.authenticated-home .home-bottom-nav button{flex:1;display:grid;justify-items:center;gap:3px;border:0!important;background:transparent!important;color:#c8c3d1!important;font-size:.68rem;padding:7px 3px!important}
+body.authenticated-home .home-bottom-nav button b{font-size:1.25rem;line-height:1}
+body.authenticated-home .home-bottom-nav button.active{color:#ffb36d!important}
+body.authenticated-home .home-bottom-nav button.active b{filter:drop-shadow(0 0 5px rgba(255,179,109,.35))}
+@media(max-width:650px){body.authenticated-home .wrap{width:calc(100% - 18px)!important;padding-bottom:95px!important}body.authenticated-home .toki-promo-row{grid-template-columns:1fr!important}body.authenticated-home .toki-promo{min-height:68px}body.authenticated-home .toki-discovery-banners{grid-template-columns:1fr!important}body.authenticated-home .toki-wide-banner{min-height:82px}body.authenticated-home .toki-quick-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.authenticated-home .home-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -752,7 +807,8 @@ body.authenticated-home .toki-quick-tools small{font-size:.68rem;color:#9990a5}
 </section>
 <section class="home-dashboard hidden" id="discoverPanel">
  <section class="toki-home-top">
-  <div class="toki-home-greeting"><div><span class="toki-kicker">GETME COMMUNITY</span><h1>Discover your people <span>♥</span></h1><p>Make friends, share moments and feel connected.</p></div><button class="toki-edit" id="editMyProfile" type="button">Edit profile</button></div>
+  <div class="toki-appbar"><div class="toki-app-brand"><span>♡</span> GetME</div><div class="toki-app-actions"><button class="toki-coin-pill" data-go="Me" type="button">✦ <b>0</b></button><button class="toki-hi-button" id="editMyProfile" type="button">Hi! <span>☺</span></button></div></div>
+  <div class="toki-home-greeting"><div><span class="toki-kicker">WELCOME TO GETME</span><h1>Meet people. Make moments. <span>♥</span></h1><p>Your community is waiting for you.</p></div></div>
   <div class="toki-search-row"><label class="toki-search"><span>⌕</span><input id="memberSearch" type="search" placeholder="Search people, username or city" autocomplete="off"><kbd>Search</kbd></label><button class="toki-location-filter" id="locationFilter" type="button">⌖ Location <span>All</span></button></div>
   <div class="toki-promo-row">
    <button class="toki-promo purple" type="button" data-go="Moments"><span class="toki-promo-icon">✧</span><span><b>Moments</b><small>Hot topics &amp; daily stories</small></span><strong>›</strong></button>
@@ -763,6 +819,7 @@ body.authenticated-home .toki-quick-tools small{font-size:.68rem;color:#9990a5}
    <button class="toki-wide-banner soullink" type="button" data-go="Rooms"><span class="banner-symbol">♡</span><span><b>SoulLink</b><small>Find your connection and meet someone new</small></span><strong>Explore ›</strong></button>
    <button class="toki-wide-banner video" type="button" data-go="Rooms"><span class="banner-symbol">◉</span><span><b>Video Room</b><small>Join live community conversations</small></span><strong>Join ›</strong></button>
   </div>
+  <div class="toki-story-strip"><div class="toki-story-heading"><b>Moments &amp; Stories</b><button type="button" data-go="Moments">View all ›</button></div><button class="toki-story-add" type="button" data-go="Moments"><span>＋</span><b>Your story</b><small>Share a moment</small></button><div class="toki-story-note">New stories from the GetME community will appear here.</div></div>
   <button class="toki-event-banner" type="button" data-go="Rooms"><span class="event-tag">EVENT CENTRE</span><b>Something exciting is happening at GetME</b><small>Explore community rooms and upcoming activities</small><strong>Explore events　›</strong></button>
   <div class="toki-quick-tools">
    <button type="button" data-go="Me"><span class="quick-tool-icon reward">✦</span><b>Daily Rewards</b><small>Tasks &amp; rewards</small></button>
