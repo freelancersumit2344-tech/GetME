@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d20"><title>Complete your GetME profile</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,rgba(20,95,150,.28),transparent 48%),#080d20;color:#f8faff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.shell{width:min(760px,100%);padding:24px;border:2px solid #12e8f4;border-radius:20px;background:linear-gradient(145deg,#07102e,#100b35);box-shadow:0 0 22px rgba(0,220,255,.25)}.brand{font-size:1.5rem;font-weight:950;margin-bottom:20px}.brand span{color:#12e8f4}.shell h1{font-size:1.55rem;margin:0 0 6px}.intro{margin:0 0 18px;color:#cbd8f0}.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{min-width:0}.wide{grid-column:1/-1}label{display:block;font-size:.85rem;margin-bottom:6px;color:#e3eaff}input,select,textarea{width:100%;padding:12px;border:1.5px solid #388cff;border-radius:10px;background:#061438;color:white;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:#12e8f4;box-shadow:0 0 0 3px rgba(18,232,244,.12)}input[type=file]{padding:10px}textarea{min-height:94px;resize:vertical}.hint{display:block;color:#a9bfdc;font-size:.76rem;margin-top:5px}.actions{display:flex;gap:10px;grid-column:1/-1}.btn{flex:1;border:0;border-radius:12px;padding:13px;background:linear-gradient(100deg,#00c9ee,#16e8ef);color:#03142d;font:inherit;font-weight:900;cursor:pointer}.btn:disabled{opacity:.6;cursor:wait}.status{min-height:20px;color:#7cf3ff;font-size:.86rem;margin:12px 0 0}.safety{font-size:.77rem;line-height:1.45;color:#a9bfdc;margin:12px 0 0}.preview{width:88px;height:88px;object-fit:cover;border-radius:50%;border:2px solid #12e8f4;margin-top:10px;display:none}@media(max-width:600px){.shell{padding:19px}.form{grid-template-columns:1fr}.wide,.actions{grid-column:auto}.actions{flex-direction:column}.shell h1{font-size:1.35rem}}
+</style></head><body><main class="shell"><div class="brand">♡ Get<span>ME</span></div><h1>Complete your GetME profile</h1><p class="intro">Add a few details so people can recognise you. You can edit these later.</p>
+<form id="profileForm" class="form">
+<div class="field"><label for="profileName">Display name</label><input id="profileName" maxlength="60" required></div>
+<div class="field"><label for="profileUsername">Username</label><input id="profileUsername" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required placeholder="3–24 letters, numbers or _"></div>
+<div class="field"><label for="profileLocation">City / location</label><input id="profileLocation" maxlength="80" placeholder="e.g. Gurugram"></div>
+<div class="field"><label for="profileGender">Gender</label><select id="profileGender" required><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
+<div class="field wide"><label for="profilePhoto">Upload profile photo</label><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"><img id="preview" class="preview" alt="Profile photo preview"><span class="hint">JPG, PNG or WEBP · Maximum 5 MB</span></div>
+<div class="field wide"><label for="profileBio">About you</label><textarea id="profileBio" maxlength="300" placeholder="Write a short introduction (max 300 characters)"></textarea></div>
+<div class="actions"><button class="btn" id="save" type="submit">Save profile &amp; continue</button><button class="btn" id="logout" type="button">Log out</button></div>
+</form><p class="status" id="status" role="status">Loading your account…</p><p class="safety">Safety note: GetME profile setup is intended for adults aged 18 and above. Do not include your phone number, home address or other private information in your bio.</p>
+</main>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase=createClient('https://lmqzgekcmmjnpbksnean.supabase.co','sb_publishable_TFgu3cLSMdnXwm6FLs1Cyg_hx_BIHfZ');
+const $=id=>document.getElementById(id);let user=null,genderLocked=false;
+const {data:{session}}=await supabase.auth.getSession();user=session?.user;
+if(!user){location.replace('index.html');}
+else{
+ const {data,error}=await supabase.from('profiles').select('display_name,username,location,bio,avatar_url,gender').eq('id',user.id).maybeSingle();
+ if(error){$('status').textContent='Could not load your profile: '+error.message;}
+ else{
+  $('profileName').value=data?.display_name||user.user_metadata?.display_name||'';
+  $('profileUsername').value=data?.username||'';
+  $('profileLocation').value=data?.location||'';
+  $('profileBio').value=data?.bio||'';
+  if(data?.gender){$('profileGender').value=data.gender;$('profileGender').disabled=true;genderLocked=true;}
+  if(data?.avatar_url){$('preview').src=data.avatar_url;$('preview').style.display='block';}
+  $('status').textContent=genderLocked?'Update your details, then save. Gender cannot be changed after its first save.':'Choose your gender carefully; it cannot be changed after saving.';
+ }
+}
+$('profilePhoto').addEventListener('change',()=>{const file=$('profilePhoto').files[0];if(file){$('preview').src=URL.createObjectURL(file);$('preview').style.display='block';}});
+$('profileForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!user)return;const btn=$('save'),status=$('status'),username=$('profileUsername').value.trim().toLowerCase();
+ if(!/^[a-z0-9_]{3,24}$/.test(username)){status.textContent='Username must be 3–24 characters: letters, numbers or underscore.';return;}
+ btn.disabled=true;btn.textContent='Saving…';status.textContent='';
+ try{
+  const photo=$('profilePhoto').files[0];let avatarUrl=null;
+  if(photo){if(photo.size>5*1024*1024)throw new Error('Please choose a photo smaller than 5 MB.');if(!['image/jpeg','image/png','image/webp'].includes(photo.type))throw new Error('Please upload a JPG, PNG or WEBP image.');const safe=photo.name.toLowerCase().replace(/[^a-z0-9.-]/g,'-');const path=user.id+'/'+Date.now()+'-'+safe;const {error}=await supabase.storage.from('avatars').upload(path,photo,{cacheControl:'3600',upsert:false});if(error)throw error;avatarUrl=supabase.storage.from('avatars').getPublicUrl(path).data.publicUrl;}
+  const updates={id:user.id,display_name:$('profileName').value.trim(),username,location:$('profileLocation').value.trim()||null,bio:$('profileBio').value.trim(),updated_at:new Date().toISOString()};
+  if(!genderLocked)updates.gender=$('profileGender').value;if(avatarUrl)updates.avatar_url=avatarUrl;
+  const {error}=await supabase.from('profiles').upsert(updates,{onConflict:'id'});if(error)throw error;
+  status.textContent='Profile saved. Opening Discover…';location.href='index.html?welcome=1';
+ }catch(err){status.textContent=err.code==='23505'?'That username is already taken. Please choose another.':(err.message||'Unable to save profile.');}
+ finally{btn.disabled=false;btn.textContent='Save profile & continue';}
+});
+$('logout').onclick=async()=>{await supabase.auth.signOut();location.replace('index.html');};
+</script></body></html>
