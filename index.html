@@ -516,13 +516,94 @@ body{background:
  .hero-title h2{font-size:2rem!important}
 }
 
+
+/* GetME full reference-style landing page */
+html{scroll-behavior:smooth}
+body{background:
+ linear-gradient(180deg,rgba(4,7,29,.02) 0px,rgba(4,7,29,.08) 230px,rgba(4,7,29,.90) 430px,rgba(4,7,29,.98) 100%),
+ linear-gradient(90deg,rgba(4,7,29,.22),transparent 20%,transparent 80%,rgba(4,7,29,.22)),
+ url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2200&q=90") center top/100% 430px no-repeat,
+ radial-gradient(ellipse at 50% 72%,#221052,transparent 55%),#070b2b!important}
+body:after{content:none!important}
+.wrap{max-width:1700px!important;padding:10px clamp(16px,3.2vw,54px) 12px!important}
+.topbar{height:54px!important;position:relative;z-index:3}
+.brand{font-size:clamp(1.7rem,2.2vw,2.25rem)!important}
+.heartmark{font-size:2.5rem!important}
+.landing-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,48px)}
+.landing-nav a{color:#f5f7ff;text-decoration:none;font-weight:750;font-size:clamp(.85rem,1.1vw,1rem);padding:9px 3px;border-bottom:2px solid transparent}
+.landing-nav a:first-child{border-color:#13e8f4}
+.top-cta{font-size:clamp(.8rem,1vw,1rem)!important;padding:12px 20px!important}
+.hero-title{margin:clamp(72px,10vw,145px) 0 22px!important;min-height:100px;display:grid;align-content:center}
+.hero-title h2{font-size:clamp(2.4rem,4.1vw,4.3rem)!important;letter-spacing:-.055em!important}
+.hero-title p{font-size:clamp(1rem,1.4vw,1.35rem)!important}
+.layout{grid-template-columns:minmax(300px,.92fr) minmax(0,1.36fr) minmax(285px,.92fr)!important;gap:16px!important;align-items:stretch!important}
+.login{grid-column:1!important;grid-row:1!important;padding:clamp(20px,2vw,32px)!important;border-width:3px!important;border-radius:24px!important}
+.login h1{font-size:clamp(1.8rem,2.4vw,2.6rem)!important}
+.sub{font-size:clamp(1rem,1.3vw,1.25rem)!important}
+.field label{font-size:1rem!important;font-weight:800}
+.field input{font-size:1.05rem!important;padding:14px 16px!important;border-radius:13px!important}
+.btn{font-size:1.15rem!important;padding:16px!important;border-radius:14px!important}
+.switch,.forgot{font-size:1rem!important}
+.landing-preview{grid-column:2/4!important;grid-row:1!important;grid-template-columns:minmax(0,1.5fr) minmax(245px,.85fr)!important;gap:15px!important}
+.landing-discover,.landing-box{padding:clamp(14px,1.5vw,22px)!important;border-radius:23px!important}
+.landing-discover{border:3px solid #10e9f5!important;box-shadow:0 0 20px rgba(0,225,255,.6),0 0 48px rgba(0,225,255,.2)!important}
+.landing-heading h2,.landing-box h2{font-size:clamp(1.05rem,1.5vw,1.5rem)!important}
+.landing-pills span,.landing-pills b{font-size:.85rem!important;padding:8px 12px!important}
+.landing-demo-grid{gap:12px!important}
+.landing-demo{height:clamp(170px,18vw,245px)!important;border-width:3px!important;border-radius:18px!important;padding:14px!important;background:#111a40!important}
+.landing-demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
+.landing-demo:before{z-index:1;background:linear-gradient(0deg,rgba(2,5,25,.96),rgba(2,5,25,.02) 76%)!important}
+.landing-demo>div,.landing-demo>span{z-index:2!important}
+.landing-demo strong{font-size:clamp(.9rem,1.1vw,1.15rem)!important}
+.landing-demo small{font-size:.85rem!important}
+.landing-side{gap:15px!important}
+.landing-box{border-width:3px!important;box-shadow:0 0 18px rgba(255,65,195,.5),0 0 38px rgba(255,65,195,.2)!important}
+.match-bubbles{gap:12px!important;margin-top:16px!important}
+.match-bubbles img{width:clamp(48px,5vw,76px)!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:50%!important;border:4px solid #10e8f4!important;box-shadow:0 0 16px rgba(0,220,255,.45)!important}
+.match-bubbles img:nth-child(even){border-color:#ff4fc8!important;box-shadow:0 0 16px rgba(255,65,195,.45)!important}
+.rooms-box{border-color:#12e8f4!important;box-shadow:0 0 18px rgba(0,220,255,.5),0 0 38px rgba(0,220,255,.18)!important}
+.room-preview{position:relative!important;min-height:clamp(150px,14vw,205px)!important;padding:0!important;overflow:hidden!important;background:#111a40!important}
+.room-preview>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}
+.room-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:14px;background:linear-gradient(0deg,rgba(1,4,23,.92),rgba(1,4,23,.02) 75%)}
+.room-overlay>b{align-self:flex-start;border-radius:18px;background:#ed168a;padding:5px 10px;font-size:.78rem}
+.room-overlay>span{font-size:1.05rem;font-weight:900}
+.room-overlay>small{font-size:.82rem;color:#e0eaff}
+.rooms-box>button{font-size:1rem!important;padding:14px 16px!important}
+.trustbar{margin-top:24px!important;gap:clamp(20px,3vw,52px)!important;padding:16px 10px 18px!important}
+.trustbar>div>b{font-size:2rem!important}
+.trustbar strong{font-size:clamp(.8rem,1vw,1rem)!important}
+.trustbar small{font-size:.82rem!important}
+@media(max-width:1100px){
+ .hero-title{margin-top:55px!important}
+ .layout{grid-template-columns:1fr 1fr!important}
+ .login{grid-column:1!important;grid-row:2!important}
+ .landing-preview{grid-column:1/-1!important;grid-row:1!important}
+}
+@media(max-width:700px){
+ .wrap{padding:10px 12px 20px!important}
+ .landing-nav{display:none!important}
+ .hero-title{margin:52px 0 18px!important;min-height:0}
+ .hero-title h2{font-size:2.25rem!important}
+ .hero-title p{font-size:.9rem!important}
+ .layout{display:flex!important;flex-direction:column!important}
+ .landing-preview{display:grid!important;grid-template-columns:1fr!important;order:1!important}
+ .login{order:2!important;width:100%!important}
+ .landing-side{grid-template-columns:1fr 1fr!important}
+ .landing-demo{height:160px!important}
+ .room-preview{min-height:145px!important}
+ .trustbar{flex-wrap:wrap;justify-content:flex-start!important}
+}
+@media(max-width:420px){.landing-side{grid-template-columns:1fr!important}.landing-demo{height:155px!important}}
+
 </style>
 </head>
 <body><div class="wrap">
 <header class="topbar">
  <div class="brand"><span class="heartmark">♡</span> Get<span>ME</span></div>
- 
- <button id="topCreate" class="top-cta" type="button" onclick="document.getElementById('switchMode').click()">Create Account</button>
+ <nav class="landing-nav" aria-label="Main navigation">
+  <a href="#landingPreview">Home</a><a href="#landingPreview" onclick="document.getElementById('switchMode').click();return false">Explore</a><a href="#landingPreview" onclick="document.getElementById('switchMode').click();return false">Rooms</a><a href="#trustbar">About</a>
+ </nav>
+ <button id="topCreate" class="top-cta" type="button" onclick="document.getElementById('switchMode').click()">♙ Create Account</button>
 </header>
 <div class="hero-title"><h2>Meet <i>• Chat •</i> Connect</h2><p>A friendly space for Boys &amp; Girls to make real connections <b>♥</b></p></div>
 <main class="layout">
@@ -558,15 +639,15 @@ body{background:
  <div class="landing-discover">
   <div class="landing-heading"><h2>♣ Discover People</h2><div class="landing-pills"><span>♂ Boys</span><span>♀ Girls</span><b>All</b></div></div>
   <div class="landing-demo-grid">
-   <article class="landing-demo demo-one"><div><i></i><strong>Meet new people</strong><small>Discover profiles near you</small></div><span>♡</span></article>
-   <article class="landing-demo demo-two"><div><i></i><strong>Find your community</strong><small>Make meaningful connections</small></div><span>♡</span></article>
-   <article class="landing-demo demo-three"><div><i></i><strong>Start a conversation</strong><small>Connect with new friends</small></div><span>♡</span></article>
-   <article class="landing-demo demo-four"><div><i></i><strong>Explore GetME</strong><small>Your next connection starts here</small></div><span>♡</span></article>
+   <article class="landing-demo demo-one"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=720&amp;q=85" alt="Illustrative member preview" loading="lazy"><div><i></i><strong>Priya, 26</strong><small>Gurugram</small></div><span>♡</span></article>
+   <article class="landing-demo demo-two"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=720&amp;q=85" alt="Illustrative member preview" loading="lazy"><div><i></i><strong>Rahul, 28</strong><small>Delhi</small></div><span>♡</span></article>
+   <article class="landing-demo demo-three"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=720&amp;q=85" alt="Illustrative member preview" loading="lazy"><div><i></i><strong>Aman, 25</strong><small>Noida</small></div><span>♡</span></article>
+   <article class="landing-demo demo-four"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=720&amp;q=85" alt="Illustrative member preview" loading="lazy"><div><i></i><strong>Neha, 24</strong><small>Faridabad</small></div><span>♡</span></article>
   </div>
  </div>
  <div class="landing-side">
-  <section class="landing-box matches-box"><h2>♥ Your Matches <span>View All</span></h2><div class="match-bubbles"><b>G</b><b>M</b><b>♡</b><b>+</b></div></section>
-  <section class="landing-box rooms-box"><h2>◉ Live Rooms <span>Join</span></h2><div class="room-preview"><strong>Meet people together</strong><small>Join a room and connect with the community.</small></div><button type="button" onclick="document.getElementById('switchMode').click()">Join GetME <b>›</b></button></section>
+  <section class="landing-box matches-box"><h2>♥ Your Matches <span>View All</span></h2><div class="match-bubbles"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Member preview"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Member preview"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Member preview"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Member preview"></div></section>
+  <section class="landing-box rooms-box"><h2>◉ Live Rooms <span>Join</span></h2><div class="room-preview"><img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="People enjoying a live community event" loading="lazy"><div class="room-overlay"><b>● Live community</b><span>Meet people together</span><small>Join a room and connect with the community.</small></div></div><button type="button" onclick="document.getElementById('switchMode').click()">Join GetME <b>›</b></button></section>
  </div>
 </section>
 <section class="home-dashboard hidden" id="discoverPanel">
@@ -579,7 +660,7 @@ body{background:
  <div id="homeSubpage" class="home-subpage hidden"><h2 id="homeSubpageTitle"></h2><p id="homeSubpageText"></p><button type="button" class="home-edit" id="backHome">Back to Home</button></div>
 </section>
 </main>
-<footer class="trustbar"><div><b>♢</b><span><strong>Safe &amp; Secure</strong><small>Verified Profiles</small></span></div><div><b>♧</b><span><strong>Real People</strong><small>Boys &amp; Girls</small></span></div><div><b>ϟ</b><span><strong>Live Interaction</strong><small>Chat &amp; Live Rooms</small></span></div><div><b>♡</b><span><strong>Meaningful Connections</strong><small>Friendship, Dating &amp; More</small></span></div></footer>
+<footer class="trustbar" id="trustbar"><div><b>♢</b><span><strong>Safe &amp; Secure</strong><small>Verified Profiles</small></span></div><div><b>♧</b><span><strong>Real People</strong><small>Boys &amp; Girls</small></span></div><div><b>ϟ</b><span><strong>Live Interaction</strong><small>Chat &amp; Live Rooms</small></span></div><div><b>♡</b><span><strong>Meaningful Connections</strong><small>Friendship, Dating &amp; More</small></span></div></footer>
 </div>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
