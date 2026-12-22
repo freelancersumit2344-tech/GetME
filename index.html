@@ -381,6 +381,81 @@ body:after{display:none!important}
 .rooms-box>button{width:100%;padding:12px 14px;border:0;border-radius:11px;background:linear-gradient(100deg,#11c9df,#4be2e8);color:#061525;font-weight:900;text-align:left;cursor:pointer}
 .rooms-box>button b{float:right;font-size:1.2rem}
 @media(max-width:600px){.rooms-box{min-height:180px!important}.room-preview{min-height:95px;padding:13px}}
+
+/* Reference-inspired neon landing layout — December 2026 */
+:root{--gm-cyan:#12e8f4;--gm-pink:#ff43c5}
+body{background:
+ radial-gradient(ellipse 42% 22% at 50% 0%,rgba(0,194,255,.24),transparent 72%),
+ radial-gradient(ellipse 35% 24% at 100% 12%,rgba(255,45,190,.2),transparent 70%),
+ linear-gradient(180deg,#07102e 0%,#080b2c 48%,#060a27 100%)!important}
+body:after{content:"♡";top:13px;left:18px;color:var(--gm-cyan);text-shadow:0 0 14px var(--gm-cyan),0 0 32px var(--gm-cyan)}
+.wrap{max-width:1680px!important;padding:12px clamp(14px,2vw,32px) 18px!important}
+.topbar{height:48px!important}
+.brand{font-size:clamp(1.65rem,2.2vw,2.1rem)!important}
+.heartmark{font-size:2.25rem!important}
+.top-cta{font-size:.95rem;padding:12px 23px!important}
+.hero-title{margin:clamp(24px,5vh,58px) 0 25px!important;min-height:95px;display:grid;align-content:center}
+.hero-title h2{font-size:clamp(2.2rem,4vw,3.55rem)!important;text-shadow:0 4px 24px rgba(0,0,0,.8)!important}
+.hero-title p{font-size:clamp(.92rem,1.25vw,1.12rem)!important;color:#f5f7ff!important}
+.layout{grid-template-columns:minmax(300px,.92fr) minmax(0,2.45fr)!important;gap:16px!important;align-items:stretch!important}
+.login{padding:clamp(20px,2vw,30px)!important;border:2px solid var(--gm-pink)!important;border-radius:23px!important;background:linear-gradient(150deg,rgba(5,10,39,.98),rgba(15,7,45,.98))!important;box-shadow:0 0 14px rgba(255,55,196,.7),0 0 34px rgba(255,55,196,.24),0 18px 45px rgba(0,0,0,.35)!important}
+.login h1{font-size:clamp(1.65rem,2.2vw,2.25rem)!important}
+.sub{font-size:1rem!important;margin-bottom:18px!important}
+.field{margin:14px 0!important}
+.field label{font-size:.94rem!important;font-weight:750}
+.field input{padding:14px 15px!important;border:2px solid #168bdc!important;border-radius:14px!important;background:#07163b!important;font-size:1rem!important}
+.btn{padding:15px!important;border-radius:14px!important;font-size:1.08rem!important;margin-top:9px!important}
+.switch{font-size:.95rem!important;font-weight:750}
+.forgot{font-size:.9rem!important}
+.landing-preview{grid-template-columns:minmax(0,1.58fr) minmax(220px,.92fr)!important;gap:14px!important;align-items:stretch!important}
+.landing-discover,.landing-box{border-radius:22px!important;background:linear-gradient(145deg,rgba(5,13,45,.97),rgba(7,8,38,.97))!important;backdrop-filter:blur(14px)!important;padding:clamp(14px,1.5vw,22px)!important}
+.landing-discover{border:2px solid var(--gm-cyan)!important;box-shadow:0 0 15px rgba(0,220,255,.65),0 0 34px rgba(0,220,255,.22)!important}
+.landing-heading h2,.landing-box h2{font-size:clamp(1rem,1.3vw,1.25rem)!important}
+.landing-pills span,.landing-pills b{font-size:.75rem!important;padding:7px 11px!important}
+.landing-demo-grid{gap:12px!important}
+.landing-demo{height:clamp(145px,18vw,220px)!important;border-width:3px!important;border-radius:17px!important}
+.landing-demo:before{background:radial-gradient(ellipse at 50% 15%,rgba(255,255,255,.24),transparent 40%),linear-gradient(0deg,rgba(2,5,25,.96),rgba(2,5,25,.02) 75%)!important}
+.landing-demo strong{font-size:clamp(.78rem,1vw,1rem)!important}
+.landing-demo small{font-size:.75rem!important}
+.landing-side{grid-template-rows:auto 1fr!important;gap:14px!important}
+.landing-box{border:2px solid var(--gm-pink)!important;box-shadow:0 0 14px rgba(255,65,195,.56),0 0 28px rgba(255,65,195,.2)!important}
+.matches-box{min-height:135px!important}
+.match-bubbles{margin-top:16px!important}
+.match-bubbles b{width:clamp(42px,4.5vw,64px)!important;border-width:3px!important;box-shadow:0 0 14px rgba(0,220,255,.38)}
+.rooms-box{border-color:var(--gm-cyan)!important;box-shadow:0 0 14px rgba(0,220,255,.55),0 0 28px rgba(0,220,255,.2)!important;min-height:235px!important}
+.room-preview{min-height:140px!important;border:1px solid rgba(80,220,255,.35)!important;background:
+ radial-gradient(ellipse at 72% 18%,rgba(255,203,105,.5),transparent 20%),
+ radial-gradient(ellipse at 25% 40%,rgba(0,211,255,.24),transparent 40%),
+ linear-gradient(160deg,#153d60,#1b1b49 55%,#391344)!important}
+.rooms-box>button{font-size:.95rem!important;padding:13px 15px!important}
+.trustbar{margin-top:26px!important;padding:17px 10px 14px!important;gap:clamp(18px,3.4vw,55px)!important}
+.trustbar:before{height:3px!important;opacity:.9!important;box-shadow:0 0 18px var(--gm-cyan)!important}
+.trustbar>div>b{font-size:1.7rem!important}
+.trustbar strong{font-size:.86rem!important}
+.trustbar small{font-size:.73rem!important;color:#d0ddf4!important}
+@media(min-width:1200px){.wrap{min-height:100vh!important}.hero-title{margin-top:clamp(22px,4vh,48px)!important;margin-bottom:25px!important}}
+@media(max-width:900px){
+ .hero-title{margin:20px 0!important;min-height:0}
+ .layout{grid-template-columns:1fr!important}
+ .login{grid-row:2!important}
+ .landing-preview{grid-row:1!important}
+ .landing-demo{height:clamp(145px,25vw,210px)!important}
+}
+@media(max-width:600px){
+ .wrap{padding:10px 12px 18px!important}
+ .topbar{height:42px!important}
+ .top-cta{font-size:.78rem!important;padding:9px 12px!important}
+ .hero-title{margin:23px 0 18px!important}
+ .hero-title h2{font-size:2rem!important}
+ .landing-preview{grid-template-columns:1fr!important}
+ .landing-side{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important}
+ .matches-box,.rooms-box{min-height:170px!important}
+ .room-preview{min-height:95px!important;padding:10px!important}
+ .room-preview small{font-size:.68rem!important}
+ .login{padding:20px!important}
+ .trustbar{margin-top:20px!important}
+}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -430,8 +505,8 @@ body:after{display:none!important}
   </div>
  </div>
  <div class="landing-side">
-  <section class="landing-box matches-box"><h2>♡ Your Matches <span>Explore</span></h2><div class="match-bubbles"><b>G</b><b>M</b><b>♡</b><b>+</b></div></section>
-  <section class="landing-box rooms-box"><h2>◉ Live Rooms <span>Coming soon</span></h2><div class="room-preview"><strong>Meet people together</strong><small>Group conversations are coming to GetME.</small></div><button type="button" onclick="document.getElementById('switchMode').click()">Join GetME <b>›</b></button></section>
+  <section class="landing-box matches-box"><h2>♥ Your Matches <span>View All</span></h2><div class="match-bubbles"><b>G</b><b>M</b><b>♡</b><b>+</b></div></section>
+  <section class="landing-box rooms-box"><h2>◉ Live Rooms <span>Join</span></h2><div class="room-preview"><strong>Meet people together</strong><small>Join a room and connect with the community.</small></div><button type="button" onclick="document.getElementById('switchMode').click()">Join GetME <b>›</b></button></section>
  </div>
 </section>
 <section class="home-dashboard hidden" id="discoverPanel">
