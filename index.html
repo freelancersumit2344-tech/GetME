@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1020">
-<meta name="getme-build" content="2026-12-22-toki-discovery-v3">
+<meta name="getme-build" content="2026-12-22-public-toki-landing-v4">
 <meta name="description" content="GetME — sign in and connect.">
 <title>GetME — Meet, Chat & Connect</title>
 <style>
@@ -213,6 +213,26 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(34,75,145,.22),transparen
 @media(max-width:650px){.home-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.toki-member .home-member-photo{height:clamp(190px,58vw,270px)}.home-welcome{padding:12px}.home-toolbar{display:grid;justify-content:stretch}.home-tabs{width:100%}.home-section-heading{margin-top:12px}.home-bottom-nav{bottom:4px}}
 @media(max-width:360px){.home-profile-grid{grid-template-columns:1fr}.toki-member .home-member-photo{height:330px}}
 
+
+/* Public landing page: recreate the supplied three-column GetME concept */
+.layout{grid-template-columns:minmax(300px,.92fr) minmax(420px,1.35fr) minmax(270px,.92fr);gap:14px;align-items:stretch}
+.login{grid-column:1;grid-row:1}
+.landing-preview{grid-column:2/4;grid-row:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(235px,.85fr);gap:13px;min-width:0}
+.landing-discover,.landing-box{border:2px solid #12e8f4;border-radius:20px;background:linear-gradient(145deg,rgba(3,13,48,.97),rgba(10,8,43,.97));box-shadow:0 0 14px rgba(0,220,255,.55),0 0 28px rgba(0,220,255,.18);padding:14px;min-width:0}
+.landing-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.landing-heading h2,.landing-box h2{font-size:1.1rem;margin:0;font-weight:950}
+.landing-pills{display:flex;gap:5px}.landing-pills span,.landing-pills b{font-size:.7rem;padding:6px 9px;border:1px solid #16dff1;border-radius:20px;color:#9df7ff;white-space:nowrap}.landing-pills span:nth-child(2){border-color:#ff4fc8;color:#ff9cdd}.landing-pills b{background:#13e5ef;color:#06132b}
+.landing-demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.landing-demo{height:clamp(125px,15vw,190px);border:3px solid #ff4fc8;border-radius:17px;position:relative;overflow:hidden;display:flex;align-items:end;padding:12px;background:linear-gradient(145deg,#273b7b,#9a3b9a 50%,#101b48)}
+.landing-demo:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.34),transparent 38%),linear-gradient(0deg,rgba(2,5,25,.94),transparent 75%)}
+.landing-demo:nth-child(even){border-color:#12e8f4;background:linear-gradient(145deg,#135a75,#354a91 55%,#111b43)}
+.landing-demo>div{position:relative;z-index:1;display:grid;gap:3px}.landing-demo strong{font-size:.86rem}.landing-demo small{font-size:.7rem;color:#d7e6ff}.landing-demo i{width:8px;height:8px;border-radius:50%;background:#12e66c}.landing-demo>span{position:absolute;right:12px;bottom:9px;z-index:1;font-size:1.5rem}
+.landing-side{display:grid;grid-template-rows:auto 1fr;gap:12px;min-width:0}.landing-box{border-color:#ff4fc8;box-shadow:0 0 14px rgba(255,65,195,.52),0 0 25px rgba(255,65,195,.18)}.landing-box h2{display:flex;justify-content:space-between;align-items:center}.landing-box h2 span{font-size:.7rem;color:#ff9cdd}
+.match-bubbles{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.match-bubbles b{width:clamp(40px,4vw,58px);aspect-ratio:1;border:3px solid #16e5f4;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#254f83,#9b3b92);font-size:1.15rem}.match-bubbles b:nth-child(even){border-color:#ff4fc8}
+.rooms-box{border-color:#12e8f4;box-shadow:0 0 14px rgba(0,220,255,.52),0 0 25px rgba(0,220,255,.18)}.room-preview{min-height:115px;margin-top:12px;border-radius:13px;padding:18px 12px;display:flex;flex-direction:column;justify-content:end;gap:5px;background:linear-gradient(145deg,rgba(15,65,105,.9),rgba(40,14,65,.95)),radial-gradient(circle at 75% 25%,#ffc15c,transparent 22%)}.room-preview small{color:#d1def5}.rooms-box button{width:100%;margin-top:10px;border:0;border-radius:12px;padding:12px;background:#12e5ef;color:#04142b;font-weight:950;text-align:left}.rooms-box button b{float:right;font-size:1.3rem}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr)}.login{grid-column:1}.landing-preview{grid-column:2;grid-row:1;grid-template-columns:1fr}.landing-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.landing-demo{height:145px}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.login{grid-column:1;grid-row:auto}.landing-preview{grid-column:1;grid-row:auto;grid-template-columns:1fr}.landing-side{grid-template-columns:1fr 1fr}.landing-demo{height:145px}.hero-title h2{font-size:2rem!important}.trustbar{justify-content:center}}
+@media(max-width:420px){.landing-side{grid-template-columns:1fr}.landing-heading{align-items:flex-start;flex-direction:column}.landing-demo{height:135px}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -250,6 +270,21 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(34,75,145,.22),transparen
 <div id="status" class="status" role="status"></div>
 <button id="switchMode" class="switch" type="button">New to GetME? Create account</button>
 <button id="forgot" class="forgot" type="button">Forgot password?</button>
+</section>
+<section class="landing-preview" id="landingPreview">
+ <div class="landing-discover">
+  <div class="landing-heading"><h2>♣ Discover People</h2><div class="landing-pills"><span>♂ Boys</span><span>♀ Girls</span><b>All</b></div></div>
+  <div class="landing-demo-grid">
+   <article class="landing-demo demo-one"><div><i></i><strong>Meet new people</strong><small>Discover profiles near you</small></div><span>♡</span></article>
+   <article class="landing-demo demo-two"><div><i></i><strong>Find your community</strong><small>Make meaningful connections</small></div><span>♡</span></article>
+   <article class="landing-demo demo-three"><div><i></i><strong>Start a conversation</strong><small>Connect with new friends</small></div><span>♡</span></article>
+   <article class="landing-demo demo-four"><div><i></i><strong>Explore GetME</strong><small>Your next connection starts here</small></div><span>♡</span></article>
+  </div>
+ </div>
+ <div class="landing-side">
+  <section class="landing-box matches-box"><h2>♡ Your Matches <span>Explore</span></h2><div class="match-bubbles"><b>G</b><b>M</b><b>♡</b><b>+</b></div></section>
+  <section class="landing-box rooms-box"><h2>◉ Live Rooms <span>Coming soon</span></h2><div class="room-preview"><strong>Meet people together</strong><small>Group conversations are coming to GetME.</small></div><button type="button" onclick="document.getElementById('switchMode').click()">Join GetME <b>›</b></button></section>
+ </div>
 </section>
 <section class="home-dashboard hidden" id="discoverPanel">
  <div class="home-welcome"><div><span class="eyebrow">GETME · MEET NEW PEOPLE</span><h2>Discover people. Start something real.</h2><p>Find new friends, explore profiles and connect with your community.</p></div><button class="home-edit" id="editMyProfile" type="button">Edit profile</button></div>
