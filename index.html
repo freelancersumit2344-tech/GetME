@@ -371,6 +371,16 @@ body:after{display:none!important}
  .trustbar>div{min-width:42%}
 }
 
+
+/* Landing right-hand room preview */
+.rooms-box{min-height:210px!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+.rooms-box h2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rooms-box h2 span{font-size:.68rem;color:#9aabc7;font-weight:650}
+.room-preview{flex:1;min-height:112px;padding:18px;border-radius:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:radial-gradient(ellipse at 75% 20%,rgba(22,206,231,.23),transparent 45%),linear-gradient(145deg,#14264b,#11152f);border:1px solid rgba(117,153,207,.17)}
+.room-preview strong{font-size:.98rem}.room-preview small{font-size:.77rem;line-height:1.45;color:#bac8df}
+.rooms-box>button{width:100%;padding:12px 14px;border:0;border-radius:11px;background:linear-gradient(100deg,#11c9df,#4be2e8);color:#061525;font-weight:900;text-align:left;cursor:pointer}
+.rooms-box>button b{float:right;font-size:1.2rem}
+@media(max-width:600px){.rooms-box{min-height:180px!important}.room-preview{min-height:95px;padding:13px}}
 </style>
 </head>
 <body><div class="wrap">
