@@ -300,6 +300,32 @@ body:after{opacity:.25!important;background:
  .side-panels{grid-column:auto!important}
 }
 
+
+/* Correct grid intrinsic sizing: make wrapper and main grid span viewport */
+@media (min-width:1000px){
+ html,body{width:100vw!important;max-width:100vw!important}
+ .wrap{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  min-width:100vw!important;
+  margin:0!important;
+  padding-left:16px!important;
+  padding-right:16px!important;
+ }
+ .wrap>*{width:100%!important;min-width:0!important;max-width:none!important}
+ main.layout{
+  display:grid!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr)!important;
+  gap:12px!important;
+ }
+ main.layout>section,main.layout>aside{min-width:0!important;width:100%!important}
+}
+
 </style>
 </head>
 <body><div class="wrap">
